@@ -1,0 +1,5 @@
+const CACHE='lei-psychology-v1';
+const ASSETS=["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./enneagram-test.html", "./tester-2.html", "./bigfive-personality-test.html", "./attachment-style-test.html", "./holland-career-test.html", "./analysis-2.html", "./self-assess.html", "./bubble-tea-personality-quiz.html", "./tester-3.html", "./phq9-assessment.html", "./sas-assessment.html", "./scl90-assessment.html", "./self-test-pressure.html", "./psqi-assessment.html", "./rater.html", "./assessor.html", "./calc-self-assess.html", "./calc-12.html", "./random-12.html", "./generator-20.html"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(cache=>cache.put(e.request,c));return r;}).catch(()=>caches.match(e.request)));});

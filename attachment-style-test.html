@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+
+
+<!-- TOOLBOX-TOOL-RUNTIME -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="toolbox" content="cat=validator,industry=psychology,icon=📝,bg=#fce4ec">
+<title>成人依戀類型測試（ECR）- 線上工具 - ECR 量表 36 題定位你的依戀風格</title>
+
+<meta property="og:title" content="成人依戀類型測試（ECR）- 線上工具 - ECR 量表 36 題定位你的依戀風格">
+<meta property="og:description" content="成人依戀類型測試（ECR）是一款免費的線上心理諮商工具，ECR 量表 36 題定位你的依戀風格：安全型 / 痴迷型 / 疏離型 / 恐懼型。">
+<meta property="og:url" content="https://attachment-style-test.html">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="成人依戀類型測試（ECR）是一款免費的線上心理諮商工具，ECR 量表 36 題定位你的依戀風格：安全型 / 痴迷型 / 疏離型 / 恐懼型。">
+
+<!-- TOOLBOX-API-STUB -->
+
+<!-- TOOLBOX-WEBAPP-LD -->
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=()">
+<!-- TOOLBOX-SECURITY -->
+<style>
+.at-wrap{max-width:1080px}
+.at-bar{position:sticky;top:62px;z-index:20;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 14px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+.at-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary)}
+.at-track{flex:1;min-width:150px;height:9px;border-radius:999px;background:var(--bg-hover);overflow:hidden}
+.at-fill{height:100%;width:0;background:var(--gradient-primary,var(--primary));transition:width .2s}
+.at-cnt{font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
+.at-grid{display:grid;gap:10px}
+.at-q{padding:11px 14px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-card)}
+.at-q.miss{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.35)}
+.at-qt{font-size:14px;color:var(--text-primary);line-height:1.6;margin-bottom:9px}
+.at-qt b{color:var(--text-muted);font-weight:700;margin-right:6px;font-variant-numeric:tabular-nums}
+.at-qt em{font-style:normal;font-size:11px;color:#fff;background:var(--tool-accent,#c2185b);border-radius:999px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+.at-qt em.rev{background:var(--text-muted)}
+.at-opts{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.at-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.at-opt label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:42px;padding:5px 1px;border:1px solid var(--border);border-radius:9px;background:var(--result-bg);cursor:pointer;font-size:11px;color:var(--text-secondary);text-align:center;line-height:1.2;transition:.15s;user-select:none}
+.at-opt label i{font-style:normal;font-weight:800;font-size:13px;color:var(--text-muted)}
+.at-opt label small{font-size:9px;color:var(--text-muted);line-height:1}
+.at-opt label:hover{border-color:var(--tool-accent,#c2185b);background:var(--bg-hover)}
+.at-opt input:checked+label{border-color:var(--tool-accent,#c2185b);background:rgba(194,24,91,.12);color:var(--text-primary);font-weight:700}
+.at-opt input:checked+label i{color:var(--tool-accent,#c2185b)}
+.at-opt input:focus-visible+label{outline:2px solid var(--primary);outline-offset:2px}
+.at-res{display:none}
+.at-res.on{display:block;animation:atIn .25s ease}
+@keyframes atIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.at-style{border:1px solid var(--border);border-left:4px solid var(--tool-accent,#c2185b);border-radius:var(--radius-lg);padding:16px 18px;background:var(--bg-card);margin:12px 0}
+.at-style h3{margin:0 0 2px;font-size:21px;color:var(--text-primary)}
+.at-style .en{font-size:12.5px;color:var(--text-muted);letter-spacing:.3px;margin-bottom:4px}
+.at-style .code{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;background:var(--bg-hover);border:1px solid var(--border);border-radius:6px;padding:2px 8px;margin-left:8px;color:var(--text-secondary);vertical-align:2px}
+.at-style .coord{float:right;font-size:12px;font-weight:800;color:var(--tool-accent,#c2185b)}
+.at-style p{font-size:13px;color:var(--text-secondary);line-height:1.8;margin:8px 0 0}
+.at-grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.at-cell{border:1px solid var(--border);border-radius:var(--radius-md);padding:11px 13px;background:var(--result-bg)}
+.at-cell .ct{font-size:12px;font-weight:800;color:var(--text-primary);margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.at-cell .ct .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.at-cell p{font-size:12.5px;color:var(--text-secondary);line-height:1.75;margin:0}
+.at-cv{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-card);padding:10px;margin:14px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.at-cv canvas{display:block;max-width:100%;height:auto;margin:0 auto}
+.at-dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:12px 0}
+.at-dim{border:1px solid var(--border);border-radius:var(--radius-md);padding:12px 14px;background:var(--bg-card)}
+.at-dim .dt{font-size:13px;font-weight:800;color:var(--text-primary);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.at-dim .dt .val{color:var(--tool-accent,#c2185b);font-variant-numeric:tabular-nums}
+.at-scale{position:relative;height:30px;margin-top:12px;background:linear-gradient(90deg,#065F46,#F9A825,#B91C1C);border-radius:999px;overflow:visible}
+.at-scale .tick{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--text-primary);opacity:.55}
+.at-scale .mk{position:absolute;top:-8px;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--tool-accent,#c2185b);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.at-scale .lab{position:absolute;top:32px;transform:translateX(-50%);font-size:10.5px;color:var(--text-muted);white-space:nowrap}
+.at-norm{font-size:12px;color:var(--text-muted);margin-top:40px;line-height:1.7}
+.at-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.at-note{font-size:12px;color:var(--text-muted);line-height:1.75;margin-top:12px;padding:10px 12px;background:var(--bg-hover);border-radius:8px}
+.at-dis{border-left:3px solid var(--danger);background:rgba(239,68,68,.08);border-radius:8px;padding:11px 13px;font-size:12.5px;color:var(--text-secondary);line-height:1.75;margin-top:14px}
+.at-dis b{color:var(--danger)}
+.at-share{border:1px dashed var(--border);border-radius:var(--radius-lg);padding:14px;background:var(--bg-hover);font-size:12.5px;line-height:1.8;color:var(--text-secondary);white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;max-height:320px;overflow:auto}
+@media(max-width:640px){
+  .at-opts{gap:3px}
+  .at-opt label{min-height:50px;font-size:9.5px;padding:4px 0}
+  .at-opt label i{font-size:12px}
+  .at-style h3{font-size:18px}
+}
+</style>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chenguangwu.github.io/"},{"@type":"ListItem","position":2,"name":"心理諮商","item":"https://index.html"},{"@type":"ListItem","position":3,"name":"成人依戀類型測試（ECR）","item":"https://attachment-style-test.html"}]}
+</script>
+
+
+<!-- TOOLBOX-CLARITY -->
+<!-- TOOLBOX-WEBAPP-LD -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"成人依戀類型測試（ECR）","url":"https://attachment-style-test.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["zh-CN", "zh-TW", "en-US"],"description":"成人依戀類型測試（ECR）是一款免費的線上心理諮商工具，ECR 量表 36 題定位你的依戀風格：安全型 / 痴迷型 / 疏離型 / 恐懼型。自我覺察：回想最近一段親密關係，憑真實感受作答，看自己在「焦慮」（怕被拋棄）和「迴避」（怕過度靠近）兩個面向上的位置。","image":"https://chenguangwu.github.io/og-image.png","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
+</script>
+<meta property="og:image" content="https://chenguangwu.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ToolBox - 5000+免費線上工具">
+<meta name="twitter:image" content="https://chenguangwu.github.io/og-image.png">
+<meta name="twitter:image:alt" content="ToolBox - 5000+免費線上工具">
+
+<meta name="twitter:title" content="成人依戀類型測試（ECR）- 線上工具 - ECR 量表 36 題定位你的依戀風格">
+<meta name="twitter:description" content="成人依戀類型測試（ECR）是一款免費的線上心理諮商工具，ECR 量表 36 題定位你的依戀風格：安全型 / 痴迷型 / 疏離型 / 恐懼型。">
+<meta property="og:type" content="website">
+
+
+<!-- TOOLBOX-PRIVACY-SCRIPT -->
+
+
+<!-- TOOLBOX-METRICS-SCRIPT -->
+
+
+
+<!-- TOOLBOX-I18N-SCRIPT -->
+<meta name="title-en" content="ECR Adult Attachment Style Test">
+<meta name="desc-en" content="The 36-item ECR scale locates your attachment style — Secure, Preoccupied, Dismissive or Fearful — on a 2-D map">
+<!-- TOOLBOX-HREFLANG -->
+
+
+
+
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+
+<noscript></noscript>
+
+
+
+
+<!-- TOOLBOX-TOOL-UX -->
+
+
+<!-- TOOLBOX-TOOL-KIT -->
+<meta property="og:site_name" content="ToolBox">
+<meta name="theme-color" content="#FF6B35">
+
+<script>/* TOOLBOX-LANG-BOOT: resolve language before page scripts run */
+(function(){try{var q=/(?:[?&]lang=)([^&#]+)/.exec(location.search||"");var v=q?decodeURIComponent(q[1]):null;if(!v){try{v=localStorage.getItem("toolbox_lang")}catch(e){}}if(!v){return;}v=String(v);var l=/^en/i.test(v)?"en-US":(/tw/i.test(v)?"zh-TW":(/^zh/i.test(v)?"zh-CN":""));if(!l){return;}var cur=String(document.documentElement.getAttribute("lang")||"").toLowerCase();if(l==="zh-CN"&&cur==="zh-tw"){return;}document.documentElement.setAttribute("lang",l);}catch(e){}})();</script>
+</head>
+<body>
+
+<h1 class="sr-only">成人依戀類型測試（ECR）</h1>
+
+<div class="nav">
+  <a href="../../index.html">← ToolBox</a>
+  <span>/ 成人依戀類型測試（ECR）</span>
+  <button class="theme-btn" onclick="ToolBox.toggleToolTheme()" aria-label="切換主題" title="切換主題" data-i18n-aria="nav.theme" data-i18n-title="nav.theme">🌙</button>
+</div>
+
+<nav class="breadcrumb" aria-label="麵包屑導航" data-breadcrumb="1">
+  <a href="../../index.html">首頁</a>
+  <span class="bc-sep">‹</span>
+  <a href="index.html">💭 心理諮商</a>
+  <span class="bc-sep">‹</span>
+  <span class="bc-current" aria-current="page">成人依戀類型測試（ECR）</span>
+</nav>
+
+
+<div class="tool-guide-link" data-guide-link="1">
+  <a href="../../guides/attachment-style-test-guide.html">📖 查看「成人依戀類型測試（ECR）使用指南」</a>
+</div>
+<div class="container at-wrap" role="main">
+  <div class="card tool-card-accent" style="--tool-accent:#c2185b;">
+    <h2 data-zh="📝 成人依戀類型測試（ECR）">Adult Attachment Style Test (ECR)</h2>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;" data-zh="成人依戀（Adult Attachment）描述個體在親密關係中的情感聯結模式。ECR（Experiences in Close Relationships）量表用兩個正交面向刻畫：焦慮面向（擔心被拋棄、渴望極致親密）與迴避面向（對親近感到不適、強調獨立）。本測驗共 36 題（各 18 題，含 8 道反向計分題），採用 1—7 點量表，最終在二維散點圖上定位你的依戀風格：安全型 / 痴迷型 / 疏離型 / 恐懼型，並給出典型表現與成長方向。全部計算在瀏覽器本機完成，資料不會上傳。">Adult attachment describes the pattern of emotional bonding an individual forms in intimate relationships. The ECR (Experiences in Close Relationships) scale characterizes it along two orthogonal dimensions: anxiety (worrying about being abandoned, craving intense closeness) and avoidance (feeling uncomfortable with closeness, emphasizing independence). This assessment has 36 items (18 each, including 8 reverse-scored items) on a 1-7 point scale, and finally places your attachment style on a two-dimensional scatter plot: secure / preoccupied / dismissing / fearful, together with typical manifestations and growth directions. All computation happens locally in your browser and no data is uploaded.</p>
+
+    <div class="formula-box">
+      <div class="formula-title">📐 計分與定位算法</div> <div class="formula-eq">依戀類型二維模型（ECR）<br>焦慮面向與迴避面向各按 1-7 分計分，&gt;4.0 為高<br>四象限分類：低焦慮+低迴避 → 安全型；高焦慮+低迴避 → 痴迷型<br>低焦慮+高迴避 → 疏離型；高焦慮+高迴避 → 恐懼型<br>面向水平帶：&lt;3.0 偏低｜3.0-4.5 中等｜&gt;4.5 偏高</div>
+      <p class="formula-desc">每題按 1（非常不同意）—7（非常同意）計分；標註「反向」的題目按 8 − 原始分轉換。焦慮分 = 18 道焦慮題計分後的均值（1—7），迴避分 = 18 道迴避題計分後的均值（1—7）。以迴避分為橫軸（左低右高）、焦慮分為縱軸（下低上高）繪製散點，以中點 4.0 劃分四象限：低焦慮+低迴避=安全型，高焦慮+低迴避=痴迷型，低焦慮+高迴避=疏離型，高焦慮+高迴避=恐懼型。常模參考區間：焦慮/迴避均分 &lt;3.0 為偏低、3.0—4.5 為中等、&gt;4.5 為偏高（非臨床診斷標準，僅供自我參照）。</p>
+    </div>
+
+    <div class="at-bar">
+
+    <div class="toolbar" style="margin-top:8px;">
+      <span style="font-size:13px;color:var(--text-muted);">常見類型預設：</span>
+      <button type="button" class="btn" onclick="applyAttachPreset('secure')">💚 安全型</button>
+<button type="button" class="btn" onclick="applyAttachPreset('preoccupied')">🧡 痴迷型</button>
+<button type="button" class="btn" onclick="applyAttachPreset('fearful')">💔 恐懼型</button>
+    </div>
+      <div class="at-row">
+        <span>作答進度</span>
+        <span class="at-track"><span class="at-fill" id="atFill"></span></span>
+        <span class="at-cnt"><span id="atDone">0</span>/36</span>
+        <button class="btn btn-primary" id="atCalc" disabled>查看結果</button>
+        <button class="btn" id="atReset">清空重答</button>
+      </div>
+    </div>
+
+    <div id="atQuiz" class="at-grid"></div>
+<div class="tabs" id="atTabs">
+  <button class="tab-btn active" data-v="chart" aria-label="圖表" data-i18n-aria="tool.aria.chart"></button>
+  <button class="tab-btn" data-v="table" aria-label="表格" data-i18n-aria="tool.aria.table"></button>
+</div>
+<div id="atChart"></div>
+<div class="card" id="atTableCard" style="display:none">
+  <h3 id="atTableTitle"></h3>
+  <table class="data-table">
+    <thead><tr><th id="atTh0" scope="col"></th><th id="atTh1" scope="col"></th><th id="atTh2" scope="col"></th><th id="atTh3" scope="col"></th></tr></thead>
+    <tbody id="atTbody"></tbody>
+  </table>
+</div>
+
+    <!-- ================= 結果區 ================= -->
+    <div class="at-res" id="atResult">
+      <div class="result-title">🎯 你的依戀風格</div>
+      <div class="at-style" id="atStyleBox"></div>
+
+      <div class="at-grid4" id="atCells"></div>
+
+      <div class="result-title">📍 二維依戀定位圖</div>
+      <div class="at-cv"><canvas id="atScatter" width="600" height="520"></canvas></div>
+
+      <div class="result-title">📊 兩面向得分與常模參考</div>
+      <div class="at-dims" id="atDims"></div>
+
+      <div class="at-tools" style="margin-top:6px">
+        <button class="btn btn-primary" id="atCopy">複製風格結論</button>
+        <button class="btn" id="atCopyText">複製文字報告</button>
+        <button class="btn" id="atExport">匯出報告 JSON</button>
+      </div>
+      <div class="at-share" id="atShare" style="display:none"></div>
+
+      <div class="at-dis">
+        <b>⚠ 測驗免責聲明：</b>本測驗結果為自測參考，不替代專業心理/醫學診斷。依戀風格是相對穩定卻可被經歷與覺察改變的模式，並非終身標籤；若因親密關係困擾出現持續焦慮、憂鬱或創傷反應，建議尋求持證心理諮商師或精神科醫生的專業幫助。
+      </div>
+    </div>
+
+    <div class="at-note">
+      <b>填寫提示：</b>請以一段穩定親密關係（或你最熟悉的親密關係模式）為參照，憑真實感受作答；沒有伴侶也可依據你「在關係中的典型狀態」回答。完成全部 36 題後點選「查看結果」。
+    </div>
+  </div>
+</div>
+
+
+<!-- 相關工具 -->
+<div class="card" id="constRefBox">
+  <h3 data-zh="📐 公式與標準引據">Formula &amp; Standard References</h3>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead><tr><th style="padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;" data-zh="項目" scope="col">Item</th><th style="padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;" data-zh="公式" scope="col">Formula</th><th style="padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;" data-zh="來源 / 標準" scope="col">Source / Standard</th></tr></thead>
+      <tbody>
+        <tr>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);" data-zh="焦慮面向">Anxiety</td>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);" data-zh="焦慮 = 焦慮題均分">Anxiety = mean of anxiety items</td>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);">ECR-R scale</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);" data-zh="迴避面向">Avoidance</td>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);" data-zh="迴避 = 迴避題均分">Avoidance = mean of avoidance items</td>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);">ECR-R scale</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);" data-zh="類型判定">Style</td>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);" data-zh="按兩維四象限">Four styles by two axes</td>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);">Brennan et al. 1998</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="related-tools" data-related-tools="1">
+  <h3 class="related-tools-title">🔗 相關工具</h3>
+  <div class="related-tools-grid">
+    <a href="generator-20.html" class="related-tool-card">
+      <span class="rt-icon">✨</span>
+      <span class="rt-info"><span class="rt-name">哲學流派詞雲生成（內置代表作）</span><span class="rt-desc">按哲學流派生成關鍵詞詞雲並附代表作清單，可調字號與配色，用於教學導覽與讀書筆記，純前端生成</span></span>
+    </a>
+    <a href="random-12.html" class="related-tool-card">
+      <span class="rt-icon">🎲</span>
+      <span class="rt-info"><span class="rt-name">認知偏差卡片（隨機展示）</span><span class="rt-desc">認知偏差卡片隨機展示工具隨機抽取並呈現常見認知偏差（如錨定、確認偏誤）的定義與案例，適合心理學學習與…</span></span>
+    </a>
+    <a href="analysis-2.html" class="related-tool-card">
+      <span class="rt-icon">🎨</span>
+      <span class="rt-info"><span class="rt-name">性格色彩分析（四色模型）</span><span class="rt-desc">工具按答題結果計算紅藍黃綠四色佔比與主導性格，適合團隊建設、自我認知與溝通風格測驗</span></span>
+    </a>
+    <a href="phq9-assessment.html" class="related-tool-card">
+      <span class="rt-icon">💭</span>
+      <span class="rt-info"><span class="rt-name">PHQ-9 憂鬱自評</span><span class="rt-desc">PHQ-9（患者健康問卷憂鬱量表，Kroenke 等 2001）共 9 題，評估「過去兩周」內被下列…</span></span>
+    </a>
+    <a href="psqi-assessment.html" class="related-tool-card">
+      <span class="rt-icon">😴</span>
+      <span class="rt-info"><span class="rt-name">PSQI 睡眠自評</span><span class="rt-desc">採用 PSQI 7 成分框架對「過去一個月」睡眠做簡化自評（非完整原量表）：①主觀睡眠品質 ②入睡時…</span></span>
+    </a>
+    <a href="sas-assessment.html" class="related-tool-card">
+      <span class="rt-icon">💭</span>
+      <span class="rt-info"><span class="rt-name">SAS 焦慮自評</span><span class="rt-desc">每題按症狀出現的頻度評 1~4 分：1=沒有或很少時間，2=小部分時間，3=相當多時間，4=絕大部分…</span></span>
+    </a>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+   * 1. 題庫（36 題：18 焦慮 + 18 迴避，共 8 道反向）
+   *    d: 'anx' | 'avo' ；r: true 表示反向計分
+   * ========================================================== */
+  var QUESTIONS = [
+    // —— 焦慮面向（anx）18 題，其中 4 道反向（13-16）——
+    { d: 'anx', q: '我擔心伴侶不會像我在意他/她那樣在意我。' },
+    { d: 'anx', q: '我想與伴侶非常親密，有時這會把對方嚇跑。' },
+    { d: 'anx', q: '我常擔心伴侶其實並不真正愛我。' },
+    { d: 'anx', q: '當我無法確認伴侶是否關心我時，我會感到不安。' },
+    { d: 'anx', q: '我發現伴侶不像我希望的那樣願意親近。' },
+    { d: 'anx', q: '我常擔心被拋棄。' },
+    { d: 'anx', q: '如果伴侶對我稍有疏遠，我會想很多。' },
+    { d: 'anx', q: '我需要與伴侶持續確認「他/她愛我」才能安心。' },
+    { d: 'anx', q: '我容易因伴侶的遲疑或沉默而焦慮。' },
+    { d: 'anx', q: '我害怕在親密關係中再次受傷。' },
+    { d: 'anx', q: '沒有伴侶在身邊時，我會強烈想念並擔心關係不穩。' },
+    { d: 'anx', q: '我對「對方是否還喜歡我」非常敏感。' },
+    { d: 'anx', r: true, q: '我對自己在關係中的價值感到安心。' },
+    { d: 'anx', r: true, q: '我相信伴侶會在需要時陪著我。' },
+    { d: 'anx', r: true, q: '我對親密關係整體感到自在、不焦慮。' },
+    { d: 'anx', r: true, q: '我不太擔心伴侶會離開我。' },
+    { d: 'anx', q: '我很難在關係裡放鬆，總隱約覺得要出事。' },
+    { d: 'anx', q: '一旦關係出現不確定，我就會反覆琢磨對方的態度。' },
+
+    // —— 迴避面向（avo）18 題，其中 4 道反向（29-32）——
+    { d: 'avo', q: '我覺得與人太過親近會讓我不舒服。' },
+    { d: 'avo', q: '我不太願意向伴侶透露自己的真實感受。' },
+    { d: 'avo', q: '我更喜歡靠自己，而不是依賴伴侶。' },
+    { d: 'avo', q: '當伴侶想更親近時，我會想保留更多個人空間。' },
+    { d: 'avo', q: '我很難完全信任別人。' },
+    { d: 'avo', q: '我不喜歡在關係裡顯得脆弱。' },
+    { d: 'avo', q: '我習慣把情緒藏在心裡，不輕易示人。' },
+    { d: 'avo', q: '獨立對我來說比親密更重要。' },
+    { d: 'avo', q: '我不太需要伴侶給予情感支援。' },
+    { d: 'avo', q: '我對長期的承諾感到猶豫。' },
+    { d: 'avo', q: '我不喜歡向別人求助，哪怕是很親近的人。' },
+    { d: 'avo', q: '親密關係中的糾纏會讓我想退後。' },
+    { d: 'avo', q: '我更享受獨處，過近的關係讓我透不過氣。' },
+    { d: 'avo', q: '我認為表露軟弱是件麻煩事。' },
+    { d: 'avo', r: true, q: '我樂於向伴侶敞開心扉。' },
+    { d: 'avo', r: true, q: '我享受與伴侶的親密與相互依靠。' },
+    { d: 'avo', r: true, q: '我能輕鬆信任伴侶並保持親近。' },
+    { d: 'avo', r: true, q: '我認為依賴伴侶是正常且安心的。' },
+    { d: 'avo', q: '我寧願自己扛下問題，也不願麻煩伴侶。' },
+    { d: 'avo', q: '我很難在關係中完全放下防備。' }
+  ];
+  /* F51 injected: dimension distribution chart + table */
+  (function(){
+    function __at_groups(){ return (function(){
+  var m={anx:{zh:'焦慮',en:'Anxiety'},avo:{zh:'迴避',en:'Avoidance'}};
+  var order=[],map={};
+  QUESTIONS.forEach(function(q){ if(!map[q.d]){map[q.d]=0;order.push(q.d);} map[q.d]++; });
+  return order.map(function(k){ return {zh:m[k].zh,en:m[k].en,n:map[k],reps:QUESTIONS.filter(function(x){return x.d===k;}).slice(0,2).map(function(x){return x.q;}).join(' / ')}; });
+})(); }
+    function __at_render(){
+      if(typeof TBKit==='undefined'||!TBKit.chart) return;
+      if(!document.getElementById('atChart')) return;
+      var en=(typeof TBKit!=='undefined'&&TBKit.util.isEn());
+      var groups=__at_groups();
+      TBKit.chart.bar('#atChart',{labels:groups.map(function(g){return en?g.en:g.zh;}),series:[{name:en?'Count':((typeof TBKit!=='undefined'&&TBKit.util.isEn())?"Quantity":"數量"),data:groups.map(function(g){return g.n;})}],height:300,title:en?'Question Distribution':'題目面向分布'});
+      var t=document.getElementById('atTbody'); if(!t) return;
+      t.innerHTML=groups.map(function(g,i){ return '<tr><td>'+(i+1)+'</td><td>'+(en?g.en:g.zh)+'</td><td>'+g.n+'</td><td>'+(g.reps||'-')+'</td></tr>'; }).join('');
+      var tt=document.getElementById('atTableTitle'); if(tt) tt.textContent=en?'Attachment Question Distribution':'依戀面向題目分布';
+      var hs=[['atTh0','#'],['atTh1',en?'Dimension':'面向'],['atTh2',en?'Count':((typeof TBKit!=='undefined'&&TBKit.util.isEn())?"Quantity":"數量")],['atTh3',en?'Examples':'代表題目']];
+      hs.forEach(function(p){var el=document.getElementById(p[0]); if(el) el.textContent=p[1];});
+    }
+    function __at_fillTabs(){ var en=(typeof TBKit!=='undefined'&&TBKit.util.isEn()); var b=document.querySelectorAll('#atTabs .tab-btn'); if(b[0])b[0].textContent=en?'Chart':'圖表'; if(b[1])b[1].textContent=en?'Table':'明細表'; }
+    function __at_bindTabs(){ var tabs=document.querySelectorAll('#atTabs .tab-btn'); tabs.forEach(function(btn){ btn.addEventListener('click',function(){ tabs.forEach(function(b){b.classList.remove('active');}); btn.classList.add('active'); var v=btn.getAttribute('data-v'); var c=document.getElementById('atChart'); var card=document.getElementById('atTableCard'); if(c)c.style.display=v==='chart'?'':'none'; if(card)card.style.display=v==='table'?'block':'none'; }); }); }
+    function __at_all(){try{__at_render();}catch(e){}__at_fillTabs();}
+    __at_bindTabs(); __at_all();
+    document.addEventListener('DOMContentLoaded',function(){__at_all();});
+    document.addEventListener('toolbox:langchange',function(){__at_all();});
+  })();
+
+
+  /* ============================================================
+   * 2. 四種依戀風格定義
+   * ========================================================== */
+  var STYLES = {
+    secure: {
+      name: '安全型', en: 'Secure', color: '#065F46',
+      typical: '在親密關係裡自在、從容，既享受親近也能保有獨立；相信伴侶可靠，表達需求時坦然，不懼衝突。',
+      conflict: '衝突中能就事論事、表達感受並傾聽對方，較少陷入冷戰或攻擊，傾向共同修復關係。',
+      partner: '伴侶通常感到被尊重與回應，關係穩定而有彈性，雙方都擁有安全的情感基地。',
+      grow: '保持自我覺察與溝通習慣，在壓力期主動表達需求而非壓抑，是關係裡的「穩定錨」。'
+    },
+    preoccupied: {
+      name: '痴迷型', en: 'Preoccupied (Anxious)', color: '#92400E',
+      typical: '極度渴望親密與確認，常擔心被忽視或拋棄；對關係信號高度敏感，容易因小事而焦慮。',
+      conflict: '衝突中易情緒起伏、反覆求證愛意，可能出現黏著或指責，渴望立刻得到安撫與回應。',
+      partner: '伴侶可能感到被需要卻也被「壓得喘不過氣」，初期甜蜜，長期易因過度索取而疲憊。',
+      grow: '練習自我安撫、區分「事實」與「投射的恐懼」，把確認來源從對方逐步收回到自身價值上。'
+    },
+    dismissing: {
+      name: '疏離型', en: 'Dismissing (Avoidant)', color: '#1D4ED8',
+      typical: '高度重視獨立與自我邊界，對過度親近感到不適，習慣壓抑情緒、不輕易依賴他人。',
+      conflict: '衝突中傾向迴避、冷戰或理性化，不願深談感受，常以「空間」替代情感連接。',
+      partner: '伴侶常感到被推開、難以靠近，關係表面平穩卻缺少溫度，易誤以為「對方不在乎」。',
+      grow: '在安全關係裡嘗試小步暴露脆弱，練習「我需要一點空間，但仍在意你」的溫和表達。'
+    },
+    fearful: {
+      name: '恐懼型', en: 'Fearful (Anxious-Avoidant)', color: '#B91C1C',
+      typical: '既渴望親密又害怕受傷，靠近時想逃、遠離時又不安；對關係充滿矛盾與不確定感。',
+      conflict: '衝突中在黏著與迴避之間劇烈搖擺，可能先激烈索取、隨即自我封閉，讓對方難以招架。',
+      partner: '伴侶常在「被熱烈需要」與「被突然推開」間反覆，關係張力高、消耗大。',
+      grow: '先從穩定自我與安全連接（朋友、諮商）入手，練習在焦慮升起時暫停、命名情緒，再選擇回應。'
+    }
+  };
+
+  /* ============================================================
+   * 3. 狀態與 DOM 助手
+   * ========================================================== */
+  var state = new Array(QUESTIONS.length).fill(null); // 1..7
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function toast(msg) {
+    var el = $('atToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'atToast';
+      el.style.cssText = 'position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:rgba(31,41,55,.94);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:9999;opacity:0;transition:.22s;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.2)';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.opacity = '1';
+    el.style.transform = 'translateX(-50%) translateY(0)';
+    clearTimeout(el._t);
+    el._t = setTimeout(function () {
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(-50%) translateY(20px)';
+    }, 1600);
+  }
+
+  /* ============================================================
+   * 4. 渲染題庫
+   * ========================================================== */
+  var LIKERT = [
+    { v: 1, i: '1', s: '非常不同意' },
+    { v: 2, i: '2', s: '不同意' },
+    { v: 3, i: '3', s: '稍不同意' },
+    { v: 4, i: '4', s: '中立' },
+    { v: 5, i: '5', s: '稍同意' },
+    { v: 6, i: '6', s: '同意' },
+    { v: 7, i: '7', s: '非常同意' }
+  ];
+  function renderQuiz() {
+    var html = '';
+    QUESTIONS.forEach(function (q, i) {
+      var dimTxt = q.d === 'anx' ? '焦慮' : '迴避';
+      var revCls = q.r ? ' rev' : '';
+      var revTxt = q.r ? '反向' : '';
+      html += '<div class="at-q" id="atQ' + i + '">' +
+        '<div class="at-qt"><b>' + (i + 1) + '.</b>' + esc(q.q) +
+        '<em class="' + revCls.trim() + '">' + dimTxt + (revTxt ? '·' + revTxt : '') + '</em></div>' +
+        '<div class="at-opts">';
+      LIKERT.forEach(function (l) {
+        var checked = state[i] === l.v ? ' checked' : '';
+        html += '<div class="at-opt"><input type="radio" name="atq' + i + '" id="at' + i + '_' + l.v + '" value="' + l.v + '"' + checked + ' data-i="' + i + '" data-v="' + l.v + '">' +
+          '<label for="at' + i + '_' + l.v + '"><i>' + l.i + '</i><small>' + l.s + '</small></label></div>';
+      });
+      html += '</div></div>';
+    });
+    const __h0=html;if((typeof __h0==='number'&&!isFinite(__h0))||/Infinity/.test(String(__h0))||/(^|[^A-Za-z])NaN([^A-Za-z]|$)/.test(__h0)){$('atQuiz').innerHTML='<p style="color:var(--danger)">⚠ 計算結果含無效值，請檢查輸入是否為有效正數。</p>';return;}$('atQuiz').innerHTML=__h0;
+  }
+
+  function bindQuiz() {
+    $('atQuiz').addEventListener('change', function (e) {
+      var inp = e.target;
+      if (inp && inp.getAttribute('data-i') !== null) {
+        var i = parseInt(inp.getAttribute('data-i'), 10);
+        state[i] = parseInt(inp.getAttribute('data-v'), 10);
+        updateProgress();
+        // 結果展示後改答案：隱藏舊結果，避免畫面與按當前答案重算的複製/匯出不一致
+        var res = $('atResult');
+        if (res && res.classList.contains('on')) { res.classList.remove('on'); }
+      }
+    });
+  }
+
+  function updateProgress() {
+    var done = 0;
+    for (var i = 0; i < state.length; i++) { if (state[i]) { done++; } }
+    $('atDone').textContent = done;
+    $('atFill').style.width = (done / state.length * 100) + '%';
+    $('atCalc').disabled = done < state.length;
+    for (var j = 0; j < state.length; j++) {
+      var box = $('atQ' + j);
+      if (box) { box.classList.toggle('miss', !state[j]); }
+    }
+  }
+
+  /* ============================================================
+   * 5. 計分
+   * ========================================================== */
+  function computeScores() {
+    var anx = [], avo = [];
+    QUESTIONS.forEach(function (q, i) {
+      var raw = state[i] || 0;
+      var sc = q.r ? (8 - raw) : raw;
+      if (q.d === 'anx') { anx.push(sc); } else { avo.push(sc); }
+    });
+    function mean(arr) {
+      if (!arr.length) { return 0; }
+      var s = 0; for (var k = 0; k < arr.length; k++) { s += arr[k]; }
+      return s / arr.length;
+    }
+    return { anxiety: mean(anx), avoidance: mean(avo) };
+  }
+
+  function classify(a, b) {
+    var highA = a > 4.0, highB = b > 4.0;
+    if (!highA && !highB) { return 'secure'; }
+    if (highA && !highB) { return 'preoccupied'; }
+    if (!highA && highB) { return 'dismissing'; }
+    return 'fearful';
+  }
+
+  function normBand(v) {
+    if (v < 3.0) { return { t: '偏低', c: '#065F46' }; }
+    if (v <= 4.5) { return { t: '中等', c: '#92400E' }; }
+    return { t: '偏高', c: '#B91C1C' };
+  }
+
+  /* ============================================================
+   * 6. 二維散點定位圖（canvas 自繪）
+   * ========================================================== */
+  function drawScatter(anx, avo) {
+  var en = /^en/i.test(document.documentElement.lang || '');
+  window.__tbScatter={anx:anx,avo:avo};
+    var cv = $('atScatter');
+    var ctx = cv.getContext('2d');
+    var W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    var padL = 70, padR = 24, padT = 24, padB = 64;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var midX = padL + plotW / 2, midY = padT + plotH / 2;
+
+    function vx(v) { return padL + (v - 1) / 6 * plotW; }
+    function vy(v) { return padT + (1 - (v - 1) / 6) * plotH; }
+
+    // 四象限底色
+    var quad = [
+      { x: padL, y: padT, w: plotW / 2, h: plotH / 2, c: 'rgba(16,185,129,0.10)' },          // 左上：低迴避低焦慮
+      { x: midX, y: padT, w: plotW / 2, h: plotH / 2, c: 'rgba(239,68,68,0.10)' },            // 右上：高迴避高焦慮
+      { x: padL, y: midY, w: plotW / 2, h: plotH / 2, c: 'rgba(59,130,246,0.10)' },          // 左下：低迴避高焦慮
+      { x: midX, y: midY, w: plotW / 2, h: plotH / 2, c: 'rgba(245,158,11,0.10)' }           // 右下：高迴避低焦慮
+    ];
+    quad.forEach(function (qd) { ctx.fillStyle = qd.c; ctx.fillRect(qd.x, qd.y, qd.w, qd.h); });
+
+    // 邊框
+    ctx.strokeStyle = 'rgba(148,163,184,0.5)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(padL, padT, plotW, plotH);
+
+    // 中線（分象限）
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(midX, padT); ctx.lineTo(midX, padT + plotH); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(padL, midY); ctx.lineTo(padL + plotW, midY); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 網格刻度 1..7
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '10px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    for (var gx = 1; gx <= 7; gx++) {
+      var px = vx(gx);
+      ctx.fillText(String(gx), px, padT + plotH + 6);
+      ctx.strokeStyle = 'rgba(148,163,184,0.18)';
+      ctx.beginPath(); ctx.moveTo(px, padT); ctx.lineTo(px, padT + plotH); ctx.stroke();
+    }
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (var gy = 1; gy <= 7; gy++) {
+      var py = vy(gy);
+      ctx.fillText(String(gy), padL - 8, py);
+      ctx.strokeStyle = 'rgba(148,163,184,0.18)';
+      ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(padL + plotW, py); ctx.stroke();
+    }
+
+    // 軸標題
+    ctx.fillStyle = '#475569';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.fillText(en ? 'Avoidance → (right = more avoidant)' : '迴避面向 →（越右越迴避）', padL + plotW / 2, H - 6);
+    ctx.save();
+    ctx.translate(16, padT + plotH / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText(en ? 'Anxiety ↑ (up = more anxious)' : '焦慮面向 ↑（越上越焦慮）', 0, 0);
+    ctx.restore();
+
+    // 象限標籤
+    ctx.font = 'bold 13px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(16,185,129,0.9)';
+    ctx.fillText(en ? 'Secure' : '安全型', padL + plotW / 4, padT + plotH / 4);
+    ctx.fillStyle = 'rgba(59,130,246,0.9)';
+    ctx.fillText(en ? 'Dismissing' : '疏離型', padL + plotW / 4, padT + plotH * 3 / 4);
+    ctx.fillStyle = 'rgba(245,158,11,0.95)';
+    ctx.fillText(en ? 'Preoccupied' : '痴迷型', padL + plotW * 3 / 4, padT + plotH * 3 / 4);
+    ctx.fillStyle = 'rgba(239,68,68,0.95)';
+    ctx.fillText(en ? 'Fearful' : '恐懼型', padL + plotW * 3 / 4, padT + plotH / 4);
+  window.__tbRedraw=function(){ if(window.__tbScatter) drawScatter(window.__tbScatter.anx, window.__tbScatter.avo); };
+  if(!window.__tbLangBound){window.__tbLangBound=1;window.addEventListener('toolbox:langchange',function(){if(window.__tbRedraw)window.__tbRedraw();});}
+
+    // 使用者點
+    var ux = vx(avo), uy = vy(anx);
+    ctx.beginPath();
+    ctx.arc(ux, uy, 11, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(194,24,91,0.18)';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(ux, uy, 6, 0, Math.PI * 2);
+    ctx.fillStyle = '#c2185b';
+    ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();
+    // 引線到軸
+    ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = 'rgba(194,24,91,0.6)';
+    ctx.beginPath(); ctx.moveTo(ux, uy); ctx.lineTo(ux, padT + plotH); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ux, uy); ctx.lineTo(padL, uy); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#c2185b';
+    ctx.font = 'bold 11px ui-monospace,Menlo,monospace';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    ctx.fillText('你 (' + avo.toFixed(2) + ', ' + anx.toFixed(2) + ')', ux + 10, uy - 8);
+  }
+
+  /* ============================================================
+   * 7. 結果渲染
+   * ========================================================== */
+  function renderStyle(key, anx, avo) {
+    var s = STYLES[key];
+    const __h1='<span class="coord">焦慮 ' + anx.toFixed(2) + ' · 迴避 ' + avo.toFixed(2) + '</span>' +
+      '<h3>' + s.name + '<span class="code">' + s.en + '</span></h3>' +
+      '<p>' + s.typical + '</p>';if((typeof __h1==='number'&&!isFinite(__h1))||/Infinity/.test(String(__h1))||/(^|[^A-Za-z])NaN([^A-Za-z]|$)/.test(__h1)){$('atStyleBox').innerHTML='<p style="color:var(--danger)">⚠ 計算結果含無效值，請檢查輸入是否為有效正數。</p>';return;}$('atStyleBox').innerHTML=__h1;
+    var cells = [
+      { t: '典型表現', c: s.color, p: s.typical },
+      { t: '衝突中的反應', c: '#7C3AED', p: s.conflict },
+      { t: '伴侶的體驗', c: '#0EA5E9', p: s.partner },
+      { t: '成長方向', c: '#065F46', p: s.grow }
+    ];
+    const __h2=cells.map(function (cc) {
+      return '<div class="at-cell"><div class="ct"><span class="dot" style="background:' + cc.c + '"></span>' + cc.t + '</div><p>' + cc.p + '</p></div>';
+    }).join('');if((typeof __h2==='number'&&!isFinite(__h2))||/Infinity/.test(String(__h2))||/(^|[^A-Za-z])NaN([^A-Za-z]|$)/.test(__h2)){$('atCells').innerHTML='<p style="color:var(--danger)">⚠ 計算結果含無效值，請檢查輸入是否為有效正數。</p>';return;}$('atCells').innerHTML=__h2;
+  }
+
+  function renderDims(anx, avo) {
+    var html = '';
+    [['焦慮面向（Anxiety）', anx], ['迴避面向（Avoidance）', avo]].forEach(function (pair) {
+      var label = pair[0], v = pair[1];
+      var band = normBand(v);
+      var pct = (v - 1) / 6 * 100;
+      html += '<div class="at-dim"><div class="dt"><span>' + label + '</span>' +
+        '<span class="val">' + v.toFixed(2) + ' · <span style="color:' + band.c + '">' + band.t + '</span></span></div>' +
+        '<div class="at-scale"><span class="mk" style="left:' + pct + '%"></span>' +
+        '<span class="tick" style="left:33.33%"></span><span class="tick" style="left:58.33%"></span>' +
+        '<span class="lab" style="left:0%">1</span>' +
+        '<span class="lab" style="left:33.33%">3.0</span>' +
+        '<span class="lab" style="left:58.33%">4.5</span>' +
+        '<span class="lab" style="left:100%">7</span></div></div>';
+    });
+    const __h3=html;if((typeof __h3==='number'&&!isFinite(__h3))||/Infinity/.test(String(__h3))||/(^|[^A-Za-z])NaN([^A-Za-z]|$)/.test(__h3)){$('atDims').innerHTML='<p style="color:var(--danger)">⚠ 計算結果含無效值，請檢查輸入是否為有效正數。</p>';return;}$('atDims').innerHTML=__h3;
+    $('atDims').insertAdjacentHTML('beforeend',
+      '<div class="at-norm">常模參考區間（非臨床標準，僅供自我參照）：焦慮/迴避均分 ' +
+      '<b style="color:var(--success)">＜3.0 偏低</b> · <b style="color:var(--warning)">3.0–4.5 中等</b> · ' +
+      '<b style="color:var(--danger)">＞4.5 偏高</b>。成人非臨床樣本的兩維均分通常在 3.3–3.7 附近，' +
+      '高於 4.5 提示在該面向上體驗較強，值得關注但不等於診斷。</div>');
+  }
+
+  function showResult() {
+    var sc = computeScores();
+    var key = classify(sc.anxiety, sc.avoidance);
+    renderStyle(key, sc.anxiety, sc.avoidance);
+    drawScatter(sc.anxiety, sc.avoidance);
+    renderDims(sc.anxiety, sc.avoidance);
+    $('atResult').classList.add('on');
+    $('atResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ============================================================
+   * 8. 文字報告與匯出
+   * ========================================================== */
+  function buildReport(sc, key) {
+    var s = STYLES[key];
+    var lines = [];
+    lines.push('【成人依戀類型測試 (ECR) 結果報告】');
+    lines.push('生成時間：' + new Date().toLocaleString('zh-CN'));
+    lines.push('');
+    lines.push('依戀風格：' + s.name + '（' + s.en + '）');
+    lines.push('焦慮面向均分：' + sc.anxiety.toFixed(2) + ' / 7　' + normBand(sc.anxiety).t);
+    lines.push('迴避面向均分：' + sc.avoidance.toFixed(2) + ' / 7　' + normBand(sc.avoidance).t);
+    lines.push('');
+    lines.push('典型表現：' + s.typical);
+    lines.push('衝突中的反應：' + s.conflict);
+    lines.push('伴侶的體驗：' + s.partner);
+    lines.push('成長方向：' + s.grow);
+    lines.push('');
+    lines.push('免責聲明：本測驗結果為自測參考，不替代專業心理/醫學診斷。');
+    return lines.join('\n');
+  }
+
+  function downloadBlob(data, filename, mime) {
+    var blob = (data instanceof Blob) ? data : new Blob([data], { type: mime || 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
+  }
+
+  /* ============================================================
+   * 9. 事件綁定
+   * ========================================================== */
+  $('atCalc').addEventListener('click', function () {
+    var done = 0; for (var i = 0; i < state.length; i++) { if (state[i]) { done++; } }
+    if (done < state.length) { toast('還有 ' + (state.length - done) + ' 題未作答'); return; }
+    showResult();
+  });
+  $('atReset').addEventListener('click', function () {
+    state = new Array(QUESTIONS.length).fill(null);
+    var inputs = document.querySelectorAll('#atQuiz input[type=radio]');
+    Array.prototype.forEach.call(inputs, function (inp) { inp.checked = false; });
+    $('atResult').classList.remove('on');
+    updateProgress();
+    toast('已清空，可重新作答');
+  });
+  $('atCopy').addEventListener('click', function () {
+    var sc = computeScores();
+    var key = classify(sc.anxiety, sc.avoidance);
+    copyText('我的依戀風格：' + STYLES[key].name + '（焦慮 ' + sc.anxiety.toFixed(2) + ' / 迴避 ' + sc.avoidance.toFixed(2) + '）');
+  });
+  $('atCopyText').addEventListener('click', function () {
+    var sc = computeScores();
+    var key = classify(sc.anxiety, sc.avoidance);
+    var txt = buildReport(sc, key);
+    $('atShare').style.display = 'block';
+    $('atShare').textContent = txt;
+    copyText(txt);
+  });
+  $('atExport').addEventListener('click', function () {
+    var sc = computeScores();
+    var key = classify(sc.anxiety, sc.avoidance);
+    var s = STYLES[key];
+    var rep = {
+      tool: 'Adult Attachment Style Test (ECR)',
+      generatedAt: new Date().toISOString(),
+      anxiety: +sc.anxiety.toFixed(3),
+      avoidance: +sc.avoidance.toFixed(3),
+      style: { key: key, name: s.name, en: s.en },
+      normBands: { anxiety: normBand(sc.anxiety).t, avoidance: normBand(sc.avoidance).t },
+      descriptions: {
+        typical: s.typical, conflict: s.conflict,
+        partner: s.partner, growth: s.grow
+      },
+      disclaimer: '本測驗結果為自測參考，不替代專業心理/醫學診斷。'
+    };
+    downloadBlob(JSON.stringify(rep, null, 2), 'attachment-style-report.json', 'application/json');
+  });
+
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast(((typeof TBKit!=='undefined'&&TBKit.util.isEn())?"Copied":"已複製")); }, function () { fallbackCopy(t); });
+    } else { fallbackCopy(t); }
+  }
+  function fallbackCopy(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(((typeof TBKit!=='undefined'&&TBKit.util.isEn())?"Copied":"已複製")); } catch (e) { toast('複製失敗'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ============================================================
+   * 10. 初始化
+   * ========================================================== */
+  renderQuiz();
+  bindQuiz();
+  window.applyAttachPreset = function(kind){
+    var cfg = kind==='secure' ? {a:2,b:2} : kind==='preoccupied' ? {a:6,b:2} : kind==='fearful' ? {a:6,b:6} : null;
+    if(!cfg) return;
+    QUESTIONS.forEach(function(q, i){
+      var t = q.d === 'anx' ? cfg.a : cfg.b;
+      var v = q.r ? (8 - t) : t;
+      state[i] = v;
+      var inp = document.getElementById('at' + i + '_' + v);
+      if(inp) inp.checked = true;
+    });
+    updateProgress();
+    showResult();
+  };
+  updateProgress();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ECR 的題是怎麼算分的？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "標準 ECR 共 36 題，18 題測焦慮、18 題測迴避，每題 1–7 分。本頁題庫中焦慮、迴避各 4 道反向題，共 8 道（不是約一半）；反向題按 8−原始分翻轉，如「我不太擔心與別人關係太親近」答「非常符合」記低分。最後分別求兩個面向均分，越高代表該面向特徵越強。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "結果能說明我是什麼樣的人嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "只能說明你在親密關係中的依戀傾向，不是人格標籤。同一個人面對不同伴侶、不同人生階段，焦慮和迴避分都會變化；它幫你理解關係模式，而不是給你定性。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "能用來做心理診斷嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不能。ECR 是自評篩查工具，不替代臨床診斷。如果關係困擾嚴重影響到生活，建議尋求專業心理諮商，而不是只憑量表自我判斷。"
+      }
+    }
+  ]
+}
+</script>
+<!-- TOOLBOX-DEEP-DIVE -->
+<style>
+.deep-dive{max-width:960px;margin:16px auto 0;padding:0;}
+.deep-dive > .card{margin-bottom:0;}
+@media(max-width:600px){.deep-dive{margin:14px auto 0;}}
+.deep-dive .dd-list{margin:8px 0 16px;padding-left:20px;}
+.deep-dive .dd-list li{margin:6px 0;line-height:1.75;}
+.deep-dive .dd-example{background:var(--card-bg,#fff);border:1px solid var(--border,#eee);border-radius:10px;padding:12px 14px;margin:8px 0 16px;}
+.deep-dive .dd-ex-title{font-weight:600;color:var(--tool-accent,#FF6B35);margin-bottom:6px;}
+.deep-dive .dd-ex-body{font-size:13px;line-height:1.85;color:var(--text,#333);word-break:break-word;}
+.deep-dive .dd-faq{margin:8px 0 4px;}
+.deep-dive .dd-faq dt{font-weight:600;margin-top:10px;color:var(--text,#333);}
+.deep-dive .dd-faq dd{margin:4px 0 0;font-size:13px;line-height:1.85;color:var(--text-muted,#666);}
+.deep-dive a.term-link{color:var(--tool-accent,#FF6B35);text-decoration:none;border-bottom:1px dashed currentColor;}
+.deep-dive a.term-link:hover{border-bottom-style:solid;}
+
+</style>
+<section class="deep-dive" data-deep-dive="1">
+<div class="card">
+<h2>📚 深度解析：成人依戀類型測試（ECR）</h2>
+<h3>💡 常見使用場景</h3>
+<ul class="dd-list">
+<li>自我覺察：回想最近一段親密關係，憑真實感受作答，看自己在「焦慮」（怕被拋棄）和「迴避」（怕過度靠近）兩個面向上的位置。</li>
+<li>伴侶溝通：把結果和伴侶分享，對照雙方在「焦慮 / 迴避」上的高低組合，解釋為什麼有些衝突一方追、一方逃。</li>
+<li>關係復盤：回顧反覆出現的矛盾模式（如一方總想確認愛意、另一方覺得被束縛），用依戀面向理解背後的安全感差異。</li>
+<li>複測對照：在情緒穩定期與高壓期各測一次，看迴避分是否隨壓力波動，避免把一時的狀態當成固定類型。</li>
+</ul>
+<div class="dd-example"><div class="dd-ex-title">怎麼讀焦慮和迴避兩個分數</div><div class="dd-ex-body">ECR 用兩個獨立面向衡量：焦慮面向高分代表擔心被拋棄、渴望過度確認；迴避面向高分代表不舒服過度親密、傾向保持距離。兩個面向交叉形成四種典型組合：低焦慮+低迴避=安全型；高焦慮+低迴避=傾注型（黏人）；低焦慮+高迴避=冷淡型（疏離）；雙高=恐懼型（又想要又怕受傷）。不要只看總分，兩個面向要分開看。</div></div>
+<h3>❓ 常見問題（FAQ）</h3>
+<dl class="dd-faq">
+<dt>ECR 的題是怎麼算分的？</dt><dd>標準 ECR 共 36 題，18 題測焦慮、18 題測迴避，每題 1–7 分。本頁題庫中焦慮、迴避各 4 道反向題，共 8 道（不是約一半）；反向題按 8−原始分翻轉，如「我不太擔心與別人關係太親近」答「非常符合」記低分。最後分別求兩個面向均分，越高代表該面向特徵越強。</dd>
+<dt>結果能說明我是什麼樣的人嗎？</dt><dd>只能說明你在親密關係中的依戀傾向，不是人格標籤。同一個人面對不同伴侶、不同人生階段，焦慮和迴避分都會變化；它幫你理解關係模式，而不是給你定性。</dd>
+<dt>能用來做心理診斷嗎？</dt><dd>不能。ECR 是自評篩查工具，不替代臨床診斷。如果關係困擾嚴重影響到生活，建議尋求專業心理諮商，而不是只憑量表自我判斷。</dd>
+</dl>
+</div>
+</section>
+
+<script>
+(function(){try{
+  var NS="tools/psychology/attachment-style-test.html";
+  function k(id){return 'tb_uxp_'+NS+'#'+id;}
+  function save(el){try{
+    if(el.type==='checkbox'){localStorage.setItem(k(el.id),el.checked?'1':'0');}
+    else if(el.type==='radio'){if(el.checked)localStorage.setItem(k(el.id),el.value);}
+    else{localStorage.setItem(k(el.id),el.value);}
+  }catch(e){}}
+  function restore(){try{
+    document.querySelectorAll('input:not([type=password]):not([readonly]):not([disabled]),textarea:not([readonly]):not([disabled]),select').forEach(function(el){
+      if(!el.id)return;
+      var v=localStorage.getItem(k(el.id));if(v===null)return;
+      try{
+        if(el.type==='checkbox'){el.checked=(v==='1');}
+        else if(el.type==='radio'){el.checked=(el.value===v);}
+        else{el.value=v;}
+        el.dispatchEvent(new Event('input',{bubbles:true}));
+        el.dispatchEvent(new Event('change',{bubbles:true}));
+      }catch(e){}
+    });
+  }catch(e){}}
+  document.querySelectorAll('input:not([type=password]):not([readonly]):not([disabled]),textarea:not([readonly]):not([disabled]),select').forEach(function(el){
+    if(!el.id)return;
+    el.addEventListener('input',function(){save(el);});
+    el.addEventListener('change',function(){save(el);});
+  });
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore);
+  else restore();
+}catch(e){}})();
+</script>
+</body>
+</html>

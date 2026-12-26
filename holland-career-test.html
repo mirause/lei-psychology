@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+
+
+<!-- TOOLBOX-TOOL-RUNTIME -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="toolbox" content="cat=validator,industry=psychology,icon=📝,bg=#e0f7fa">
+<title>霍蘭德職業興趣測試（RIASEC）- 線上工具</title>
+
+<meta property="og:title" content="霍蘭德職業興趣測試（RIASEC）- 線上工具">
+<meta property="og:description" content="霍蘭德職業興趣測試（RIASEC）是一款免費的線上心理諮商工具，60 題三級作答輸出三字母 Holland Code、六邊形剖面圖，並匹配 Top10 職業與專業方向">
+<meta property="og:url" content="https://holland-career-test.html">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="霍蘭德職業興趣測試（RIASEC）是一款免費的線上心理諮商工具，60 題三級作答輸出三字母 Holland Code、六邊形剖面圖，並匹配 Top10 職業與專業方向">
+
+<!-- TOOLBOX-API-STUB -->
+
+<!-- TOOLBOX-WEBAPP-LD -->
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=()">
+<!-- TOOLBOX-SECURITY -->
+<style>
+.hl-wrap{max-width:1080px}
+.hl-bar{position:sticky;top:62px;z-index:20;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 14px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+.hl-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary)}
+.hl-track{flex:1;min-width:150px;height:9px;border-radius:999px;background:var(--bg-hover);overflow:hidden}
+.hl-fill{height:100%;width:0;background:var(--gradient-primary,var(--primary));transition:width .2s}
+.hl-cnt{font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
+.hl-grid{display:grid;gap:10px}
+.hl-q{padding:11px 14px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-card)}
+.hl-q.miss{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.35)}
+.hl-qt{font-size:14px;color:var(--text-primary);line-height:1.6;margin-bottom:9px}
+.hl-qt b{color:var(--text-muted);font-weight:700;margin-right:6px;font-variant-numeric:tabular-nums}
+.hl-qt em{font-style:normal;font-size:11px;color:#fff;background:var(--tool-accent,#00838f);border-radius:999px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+.hl-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.hl-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.hl-opt label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;padding:6px 4px;border:1px solid var(--border);border-radius:10px;background:var(--result-bg);cursor:pointer;font-size:13px;color:var(--text-secondary);text-align:center;line-height:1.25;transition:.15s;user-select:none}
+.hl-opt label:hover{border-color:var(--tool-accent,#00838f);background:var(--bg-hover)}
+.hl-opt input:checked+label{border-color:var(--tool-accent,#00838f);background:rgba(0,131,143,.12);color:var(--text-primary);font-weight:700}
+.hl-opt input:focus-visible+label{outline:2px solid var(--primary);outline-offset:2px}
+.hl-res{display:none}
+.hl-res.on{display:block;animation:hlIn .25s ease}
+@keyframes hlIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.hl-code{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--border);border-left:4px solid var(--tool-accent,#00838f);border-radius:var(--radius-lg);padding:16px 18px;background:var(--bg-card);margin:12px 0}
+.hl-code .big{font-size:34px;font-weight:800;letter-spacing:3px;color:var(--tool-accent,#00838f);font-family:ui-monospace,Menlo,monospace}
+.hl-code .meta{font-size:13px;color:var(--text-secondary);line-height:1.7}
+.hl-code .meta b{color:var(--text-primary)}
+.hl-cv{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-card);padding:10px;margin:14px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hl-cv canvas{display:block;max-width:100%;height:auto;margin:0 auto}
+.hl-bars{margin:10px 0}
+.hl-barrow{display:flex;align-items:center;gap:10px;padding:5px 0;flex-wrap:nowrap}
+.hl-barrow .ln{width:78px;flex-shrink:0;font-size:13px;font-weight:700;color:var(--text-primary)}
+.hl-barrow .en{width:96px;flex-shrink:0;font-size:11px;color:var(--text-muted)}
+.hl-barrow .bk{flex:1;min-width:90px;height:18px;background:var(--bg-hover);border-radius:999px;position:relative;overflow:hidden;border:1px solid var(--border)}
+.hl-barrow .bk i{position:absolute;top:0;bottom:0;left:0;display:block;border-radius:999px}
+.hl-barrow .bv{width:40px;flex-shrink:0;text-align:right;font-size:12px;font-weight:800;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.hl-ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.hl-indbox{border:1px solid var(--border);border-radius:var(--radius-md);padding:12px 14px;background:var(--result-bg)}
+.hl-indbox .t{font-size:12.5px;font-weight:800;color:var(--text-primary);margin-bottom:6px}
+.hl-indbox p{font-size:12.5px;color:var(--text-secondary);line-height:1.8;margin:0}
+.hl-indbox .tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;margin-bottom:6px}
+.hl-tag-hi{background:rgba(16,185,129,.14);color:var(--success)}
+.hl-tag-mid{background:rgba(245,158,11,.16);color:var(--warning)}
+.hl-tag-lo{background:rgba(239,68,68,.12);color:#B91C1C}
+table.hl-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+table.hl-tbl th,table.hl-tbl td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}
+table.hl-tbl th{background:var(--th-bg);font-weight:700;color:var(--text-secondary);white-space:nowrap}
+table.hl-tbl td.k{font-weight:700;color:var(--text-primary);white-space:nowrap}
+table.hl-tbl td.code{font-family:ui-monospace,Menlo,monospace;white-space:nowrap;color:var(--tool-accent,#00838f);font-weight:700}
+table.hl-tbl td.sim{font-weight:800;white-space:nowrap;text-align:center}
+table.hl-tbl tr:nth-child(even){background:var(--bg-hover)}
+.hl-major{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:8px}
+.hl-mcard{border:1px solid var(--border);border-radius:var(--radius-md);padding:11px 13px;background:var(--bg-card)}
+.hl-mcard .mt{font-size:13px;font-weight:800;color:var(--text-primary);display:flex;align-items:center;gap:8px}
+.hl-mcard .mt .mk{font-family:ui-monospace,Menlo,monospace;font-size:11px;background:var(--bg-hover);border:1px solid var(--border);border-radius:6px;padding:1px 7px;color:var(--tool-accent,#00838f)}
+.hl-mcard ul{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--text-secondary);line-height:1.8}
+.hl-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.hl-note{font-size:12px;color:var(--text-muted);line-height:1.75;margin-top:12px;padding:10px 12px;background:var(--bg-hover);border-radius:8px}
+.hl-dis{border-left:3px solid var(--danger);background:rgba(239,68,68,.08);border-radius:8px;padding:11px 13px;font-size:12.5px;color:var(--text-secondary);line-height:1.75;margin-top:14px}
+.hl-dis b{color:var(--danger)}
+.hl-share{border:1px dashed var(--border);border-radius:var(--radius-lg);padding:14px;background:var(--bg-hover);font-size:12.5px;line-height:1.8;color:var(--text-secondary);white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;max-height:320px;overflow:auto}
+@media(max-width:640px){
+  .hl-opts{gap:4px}
+  .hl-opt label{min-height:54px;font-size:12px;padding:5px 2px}
+  .hl-barrow .en{display:none}
+  .hl-code .big{font-size:28px}
+  .hl-mcard ul{font-size:12px}
+}
+</style>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chenguangwu.github.io/"},{"@type":"ListItem","position":2,"name":"心理諮商","item":"https://index.html"},{"@type":"ListItem","position":3,"name":"霍蘭德職業興趣測試（RIASEC）","item":"https://holland-career-test.html"}]}
+</script>
+
+
+<!-- TOOLBOX-CLARITY -->
+<!-- TOOLBOX-WEBAPP-LD -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"霍蘭德職業興趣測試（RIASEC）","url":"https://holland-career-test.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["zh-CN", "zh-TW", "en-US"],"description":"霍蘭德職業興趣測試（RIASEC）是一款免費的線上心理諮商工具，60 題三級作答輸出三字母 Holland Code、六邊形剖面圖，並匹配 Top10 職業與專業方向","image":"https://chenguangwu.github.io/og-image.png","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
+</script>
+<meta property="og:image" content="https://chenguangwu.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ToolBox - 5000+免費線上工具">
+<meta name="twitter:image" content="https://chenguangwu.github.io/og-image.png">
+<meta name="twitter:image:alt" content="ToolBox - 5000+免費線上工具">
+
+<meta name="twitter:title" content="霍蘭德職業興趣測試（RIASEC）- 線上工具">
+<meta name="twitter:description" content="霍蘭德職業興趣測試（RIASEC）是一款免費的線上心理諮商工具，60 題三級作答輸出三字母 Holland Code、六邊形剖面圖，並匹配 Top10 職業與專業方向">
+<meta property="og:type" content="website">
+
+
+<!-- TOOLBOX-PRIVACY-SCRIPT -->
+
+
+<!-- TOOLBOX-METRICS-SCRIPT -->
+
+
+
+<!-- TOOLBOX-I18N-SCRIPT -->
+<meta name="title-en" content="Holland Code Career Test">
+<meta name="desc-en" content="60 items produce your three-letter Holland Code, hexagonal profile and Top-10 occupation matches via cosine similarity">
+<!-- TOOLBOX-HREFLANG -->
+
+
+
+
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+
+<noscript></noscript>
+
+
+
+
+<!-- TOOLBOX-TOOL-UX -->
+
+
+<!-- TOOLBOX-TOOL-KIT -->
+<meta property="og:site_name" content="ToolBox">
+<meta name="theme-color" content="#FF6B35">
+
+<script>/* TOOLBOX-LANG-BOOT: resolve language before page scripts run */
+(function(){try{var q=/(?:[?&]lang=)([^&#]+)/.exec(location.search||"");var v=q?decodeURIComponent(q[1]):null;if(!v){try{v=localStorage.getItem("toolbox_lang")}catch(e){}}if(!v){return;}v=String(v);var l=/^en/i.test(v)?"en-US":(/tw/i.test(v)?"zh-TW":(/^zh/i.test(v)?"zh-CN":""));if(!l){return;}var cur=String(document.documentElement.getAttribute("lang")||"").toLowerCase();if(l==="zh-CN"&&cur==="zh-tw"){return;}document.documentElement.setAttribute("lang",l);}catch(e){}})();</script>
+</head>
+<body>
+
+<h1 class="sr-only">霍蘭德職業興趣測試（RIASEC）</h1>
+
+<div class="nav">
+  <a href="../../index.html">← ToolBox</a>
+  <span>/ 霍蘭德職業興趣測試（RIASEC）</span>
+  <button class="theme-btn" onclick="ToolBox.toggleToolTheme()" aria-label="切換主題" title="切換主題" data-i18n-aria="nav.theme" data-i18n-title="nav.theme">🌙</button>
+</div>
+
+<nav class="breadcrumb" aria-label="麵包屑導航" data-breadcrumb="1">
+  <a href="../../index.html">首頁</a>
+  <span class="bc-sep">‹</span>
+  <a href="index.html">💭 心理諮商</a>
+  <span class="bc-sep">‹</span>
+  <span class="bc-current" aria-current="page">霍蘭德職業興趣測試（RIASEC）</span>
+</nav>
+
+
+<div class="tool-guide-link" data-guide-link="1">
+  <a href="../../guides/holland-career-test-guide.html">📖 查看「霍蘭德職業興趣測試（RIASEC）使用指南」</a>
+</div>
+<div class="container hl-wrap" role="main">
+  <div class="card tool-card-accent" style="--tool-accent:#00838f;">
+    <h2 data-zh="📝 霍蘭德職業興趣測試（RIASEC）">Holland Code Career Test (RIASEC)</h2>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;" data-zh="霍蘭德（John Holland）職業興趣理論將人格與職業環境歸為六個類型：現實型 R、研究型 I、藝術型 A、社會型 S、企業型 E、常規型 C。本測驗共 60 題（每型 10 題），按「喜歡 / 不確定 / 不喜歡」三級作答，輸出你的三字母 Holland Code、六邊形興趣剖面圖，並用餘弦相似度在 120+ 真實職業庫中匹配最適配的 Top10 職業與大學專業方向。全部計算在瀏覽器本機完成，資料不會上傳。">John Holland's career interest theory groups personality and work environment into six types: Realistic R, Investigative I, Artistic A, Social S, Enterprising E and Conventional C. This assessment has 60 items (10 per type) answered on a 3-level scale of "like / unsure / dislike", producing your three-letter Holland Code and a hexagonal interest profile, then matching the best-fitting top 10 occupations and university majors from a library of 120+ real occupations using cosine similarity. All computation happens locally in your browser and no data is uploaded.</p>
+
+    <div class="formula-box">
+      <div class="formula-title">📐 計分與匹配算法</div> <div class="formula-eq">六型得分：選「喜歡」記 2 分、「不確定」記 1 分，按題目所屬類型累加（R/I/A/S/E/C）；按得分降序取前三組成霍蘭德代碼。職業匹配用六維向量餘弦相似度 = 點積 ÷ (‖a‖ × ‖b‖)，零向量記 0。六邊形距離 = 兩型在 R-I-A-S-E-C 環形序上的最小距離 min(|ia − ib|, 6 − |ia − ib|)，取值 0-3</div>
+      <p class="formula-desc">單題計分：喜歡 = 2 分、不確定 = 1 分、不喜歡 = 0 分；每型 10 題，原始分 0—20。Holland Code = 原始分最高的三個類型按降序排列（首位為「主導型」）。六邊形剖面圖按各型得分佔總分比例徑向繪製。職業匹配：將你的六維得分歸一化（÷20）得到使用者向量 U，每個職業的三字母代碼按位置權重 [1.0, 0.7, 0.5] 映射到六維向量 V，相似度 = cos(U, V) = Σ(Uᵢ·Vᵢ) ÷ (‖U‖·‖V‖)，取前 10 名。一致性依據六邊形上首兩字母的相鄰關係判斷，區分度依據最高與最低得分的落差。</p>
+    </div>
+
+    <div class="hl-bar">
+      <div class="hl-row">
+        <span>作答進度</span>
+        <span class="hl-track"><span class="hl-fill" id="hlFill"></span></span>
+        <span class="hl-cnt"><span id="hlDone">0</span>/60</span>
+        <button class="btn btn-primary" id="hlCalc" disabled>查看結果</button>
+        <button class="btn" id="hlReset">清空重答</button>
+      </div>
+    </div>
+
+    <div id="hlQuiz" class="hl-grid"></div>
+<div class="tabs" id="hfTabs">
+  <button class="tab-btn active" data-v="chart" aria-label="圖表" data-i18n-aria="tool.aria.chart"></button>
+  <button class="tab-btn" data-v="table" aria-label="表格" data-i18n-aria="tool.aria.table"></button>
+</div>
+<div id="hfChart"></div>
+<div class="card" id="hfTableCard" style="display:none">
+  <h3 id="hfTableTitle"></h3>
+  <table class="data-table">
+    <thead><tr><th id="hfTh0" scope="col"></th><th id="hfTh1" scope="col"></th><th id="hfTh2" scope="col"></th><th id="hfTh3" scope="col"></th></tr></thead>
+    <tbody id="hfTbody"></tbody>
+  </table>
+</div>
+
+    <!-- ================= 結果區 ================= -->
+    <div class="hl-res" id="hlResult">
+      <div class="result-title">🎯 你的 Holland Code（霍蘭德代碼）</div>
+      <div class="hl-code">
+        <div class="big" id="hlCodeBig">—</div>
+        <div class="meta" id="hlCodeMeta"></div>
+      </div>
+
+      <div class="result-title">📊 六邊形興趣剖面圖</div>
+      <div class="hl-cv"><canvas id="hlHex" width="560" height="520"></canvas></div>
+
+      <div class="result-title">📈 六型得分（原始分 0—20）</div>
+      <div class="hl-bars" id="hlBars"></div>
+
+      <div class="result-title">🔍 一致性 與 區分度</div>
+      <div class="hl-ind" id="hlInd"></div>
+
+      <div class="result-title">💼 最適配職業 Top 10（餘弦相似度排序）</div>
+      <div class="hl-scroll"><table class="hl-tbl" id="hlCareers"></table></div>
+
+      <div class="result-title">🎓 大學專業方向建議（12 類）</div>
+      <div class="hl-major" id="hlMajor"></div>
+
+      <div class="hl-tools">
+        <button class="btn btn-primary" id="hlCopyCode">複製 Holland Code</button>
+        <button class="btn" id="hlCopyText">複製文字報告</button>
+        <button class="btn" id="hlExport">匯出報告 JSON</button>
+      </div>
+      <div class="hl-share" id="hlShare" style="display:none"></div>
+
+      <div class="hl-dis">
+        <b>⚠ 測驗免責聲明：</b>本測驗結果為自測參考，不替代專業心理/醫學診斷。職業興趣只是擇業的面向之一，請結合自身能力、價值觀、專業背景與就業環境綜合判斷；若對職業選擇有持續困惑，建議諮商學校就業指導中心或持證職業規劃師。
+      </div>
+    </div>
+
+    <div class="hl-note">
+      <b>填寫提示：</b>憑第一直覺作答即可，不要反覆斟酌「更好看」的選項；六型之間沒有優劣之分，只有分布位置的不同。完成全部 60 題後點選「查看結果」。
+    </div>
+  </div>
+</div>
+
+
+<!-- 相關工具 -->
+<div class="card" id="constRefBox">
+  <h3 data-zh="📐 公式與標準引據">Formula &amp; Standard References</h3>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead><tr><th style="padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;" data-zh="項目" scope="col">Item</th><th style="padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;" data-zh="公式" scope="col">Formula</th><th style="padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;" data-zh="來源 / 標準" scope="col">Source / Standard</th></tr></thead>
+      <tbody>
+        <tr>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);" data-zh="六型分">RIASEC</td>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);" data-zh="六維各得均分">Six mean scores</td>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);">Holland RIASEC</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);" data-zh="代碼">Code</td>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);" data-zh="取前三高分">Top three as code</td>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);">Holland vocational model</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);" data-zh="信度">Reliability</td>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);" data-zh="量表信度檢驗">Scale reliability checked</td>
+          <td style="padding:6px 8px;border-bottom:1px solid var(--border);">Vocational assessment std</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="related-tools" data-related-tools="1">
+  <h3 class="related-tools-title">🔗 相關工具</h3>
+  <div class="related-tools-grid">
+    <a href="generator-20.html" class="related-tool-card">
+      <span class="rt-icon">✨</span>
+      <span class="rt-info"><span class="rt-name">哲學流派詞雲生成（內置代表作）</span><span class="rt-desc">按哲學流派生成關鍵詞詞雲並附代表作清單，可調字號與配色，用於教學導覽與讀書筆記，純前端生成</span></span>
+    </a>
+    <a href="random-12.html" class="related-tool-card">
+      <span class="rt-icon">🎲</span>
+      <span class="rt-info"><span class="rt-name">認知偏差卡片（隨機展示）</span><span class="rt-desc">認知偏差卡片隨機展示工具隨機抽取並呈現常見認知偏差（如錨定、確認偏誤）的定義與案例，適合心理學學習與…</span></span>
+    </a>
+    <a href="analysis-2.html" class="related-tool-card">
+      <span class="rt-icon">🎨</span>
+      <span class="rt-info"><span class="rt-name">性格色彩分析（四色模型）</span><span class="rt-desc">工具按答題結果計算紅藍黃綠四色佔比與主導性格，適合團隊建設、自我認知與溝通風格測驗</span></span>
+    </a>
+    <a href="phq9-assessment.html" class="related-tool-card">
+      <span class="rt-icon">💭</span>
+      <span class="rt-info"><span class="rt-name">PHQ-9 憂鬱自評</span><span class="rt-desc">PHQ-9（患者健康問卷憂鬱量表，Kroenke 等 2001）共 9 題，評估「過去兩周」內被下列…</span></span>
+    </a>
+    <a href="psqi-assessment.html" class="related-tool-card">
+      <span class="rt-icon">😴</span>
+      <span class="rt-info"><span class="rt-name">PSQI 睡眠自評</span><span class="rt-desc">採用 PSQI 7 成分框架對「過去一個月」睡眠做簡化自評（非完整原量表）：①主觀睡眠品質 ②入睡時…</span></span>
+    </a>
+    <a href="sas-assessment.html" class="related-tool-card">
+      <span class="rt-icon">💭</span>
+      <span class="rt-info"><span class="rt-name">SAS 焦慮自評</span><span class="rt-desc">每題按症狀出現的頻度評 1~4 分：1=沒有或很少時間，2=小部分時間，3=相當多時間，4=絕大部分…</span></span>
+    </a>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+   * 1. 六型定義與六邊形幾何
+   * ========================================================== */
+  var TYPES = [
+    { k: 'R', name: '現實型', en: 'Realistic',    color: '#EF6C00' },
+    { k: 'I', name: '研究型', en: 'Investigative', color: '#2E7D32' },
+    { k: 'A', name: '藝術型', en: 'Artistic',     color: '#C2185B' },
+    { k: 'S', name: '社會型', en: 'Social',       color: '#1565C0' },
+    { k: 'E', name: '企業型', en: 'Enterprising',  color: '#F9A825' },
+    { k: 'C', name: '常規型', en: 'Conventional',  color: '#6A1B9A' }
+  ];
+  var TYPE_MAP = {}; TYPES.forEach(function (t) { TYPE_MAP[t.k] = t; });
+  // 六邊形順序（R-I-A-S-E-C 順時針），用於相鄰關係判定與繪圖角度
+  var HEX_ORDER = ['R', 'I', 'A', 'S', 'E', 'C'];
+
+  /* ============================================================
+   * 2. 題庫（60 題，每型 10 題）
+   * ========================================================== */
+  var QUESTIONS = [
+    { t: 'R', q: '修理損壞的家用電器或家具' },
+    { t: 'R', q: '使用電鑽、扳手等工具動手製作東西' },
+    { t: 'R', q: '組裝電腦、模型或機械設備' },
+    { t: 'R', q: '在戶外從事體力或操作類勞動' },
+    { t: 'R', q: '駕駛或維修汽車、摩託車' },
+    { t: 'R', q: '從事木工、焊接、金工等手工活' },
+    { t: 'R', q: '操作機器設備或農業機械' },
+    { t: 'R', q: '參與建築施工或裝修' },
+    { t: 'R', q: '飼養動物或從事農林勞作' },
+    { t: 'R', q: '調試、安裝或維護電子線路' },
+
+    { t: 'I', q: '閱讀科學、數學或技術類書籍' },
+    { t: 'I', q: '在實驗室做實驗或觀察記錄' },
+    { t: 'I', q: '分析資料、推導公式或邏輯論證' },
+    { t: 'I', q: '研究自然現象或生物標本' },
+    { t: 'I', q: '編寫程式或解決算法問題' },
+    { t: 'I', q: '調查問題並尋找根本原因' },
+    { t: 'I', q: '學習醫學、物理、化學等理論' },
+    { t: 'I', q: '進行統計或測量工作' },
+    { t: 'I', q: '拆解複雜系統以理解其原理' },
+    { t: 'I', q: '閱讀科普或學術論文' },
+
+    { t: 'A', q: '繪畫、雕塑或攝影' },
+    { t: 'A', q: '創作詩歌、小說或劇本' },
+    { t: 'A', q: '演奏樂器或作曲' },
+    { t: 'A', q: '設計服裝、海報或室內空間' },
+    { t: 'A', q: '表演戲劇、舞蹈或影視' },
+    { t: 'A', q: '自由地表達獨特想法與感受' },
+    { t: 'A', q: '欣賞並評論藝術作品' },
+    { t: 'A', q: '用文字或圖像進行創意表達' },
+    { t: 'A', q: '參與音樂、美術類創作活動' },
+    { t: 'A', q: '打破常規、嘗試新穎的風格' },
+
+    { t: 'S', q: '幫助他人解決困難或煩惱' },
+    { t: 'S', q: '教育、培訓或輔導他人' },
+    { t: 'S', q: '參與志願服務或公益活動' },
+    { t: 'S', q: '傾聽朋友並給出情感支援' },
+    { t: 'S', q: '在團隊中協調人際關係' },
+    { t: 'S', q: '從事醫護、諮商或社工' },
+    { t: 'S', q: '組織集體活動或聚會' },
+    { t: 'S', q: '向他人講解知識或技能' },
+    { t: 'S', q: '關心弱勢群體與社區事務' },
+    { t: 'S', q: '在需要溝通關懷的崗位工作' },
+
+    { t: 'E', q: '說服他人接受自己的觀點' },
+    { t: 'E', q: '領導團隊或組織項目' },
+    { t: 'E', q: '從事銷售、談判或商務拓展' },
+    { t: 'E', q: '創辦或經營自己的事業' },
+    { t: 'E', q: '在公開場合演講或展示' },
+    { t: 'E', q: '制定目標並推動達成' },
+    { t: 'E', q: '參與競賽併力爭獲勝' },
+    { t: 'E', q: '管理資源、預算或人員' },
+    { t: 'E', q: '影響他人做出決策' },
+    { t: 'E', q: '在具挑戰與回報的崗位衝刺' },
+
+    { t: 'C', q: '整理檔案、帳目或資料表格' },
+    { t: 'C', q: '按流程與規範嚴謹地工作' },
+    { t: 'C', q: '處理文書、錄入或校對資訊' },
+    { t: 'C', q: '使用電子表格做預算或統計' },
+    { t: 'C', q: '遵守明確的規章制度' },
+    { t: 'C', q: '安排日程與事務性計劃' },
+    { t: 'C', q: '核對細節以避免差錯' },
+    { t: 'C', q: '在結構清晰的環境中工作' },
+    { t: 'C', q: '操作辦公或財務軟體' },
+    { t: 'C', q: '把複雜資訊歸檔得井井有條' }
+  ];
+  /* F51 injected: dimension distribution chart + table */
+  (function(){
+    function __hf_groups(){ return (function(){
+  var m={R:{zh:'現實型',en:'Realistic'},I:{zh:'研究型',en:'Investigative'},A:{zh:'藝術型',en:'Artistic'},S:{zh:'社會型',en:'Social'},E:{zh:'企業型',en:'Enterprising'},C:{zh:'常規型',en:'Conventional'}};
+  var order=[],map={};
+  QUESTIONS.forEach(function(q){ if(!map[q.t]){map[q.t]=0;order.push(q.t);} map[q.t]++; });
+  return order.map(function(k){ return {zh:m[k].zh,en:m[k].en,n:map[k],reps:QUESTIONS.filter(function(x){return x.t===k;}).slice(0,2).map(function(x){return x.q;}).join(' / ')}; });
+})(); }
+    function __hf_render(){
+      if(typeof TBKit==='undefined'||!TBKit.chart) return;
+      if(!document.getElementById('hfChart')) return;
+      var en=(typeof TBKit!=='undefined'&&TBKit.util.isEn());
+      var groups=__hf_groups();
+      TBKit.chart.bar('#hfChart',{labels:groups.map(function(g){return en?g.en:g.zh;}),series:[{name:en?'Count':((typeof TBKit!=='undefined'&&TBKit.util.isEn())?"Quantity":"數量"),data:groups.map(function(g){return g.n;})}],height:300,title:en?'Question Distribution':'題目類型分布'});
+      var t=document.getElementById('hfTbody'); if(!t) return;
+      t.innerHTML=groups.map(function(g,i){ return '<tr><td>'+(i+1)+'</td><td>'+(en?g.en:g.zh)+'</td><td>'+g.n+'</td><td>'+(g.reps||'-')+'</td></tr>'; }).join('');
+      var tt=document.getElementById('hfTableTitle'); if(tt) tt.textContent=en?'Holland Question Distribution':'霍蘭德題目類型分布';
+      var hs=[['hfTh0','#'],['hfTh1',en?'Type':'類型'],['hfTh2',en?'Count':((typeof TBKit!=='undefined'&&TBKit.util.isEn())?"Quantity":"數量")],['hfTh3',en?'Examples':'代表題目']];
+      hs.forEach(function(p){var el=document.getElementById(p[0]); if(el) el.textContent=p[1];});
+    }
+    function __hf_fillTabs(){ var en=(typeof TBKit!=='undefined'&&TBKit.util.isEn()); var b=document.querySelectorAll('#hfTabs .tab-btn'); if(b[0])b[0].textContent=en?'Chart':'圖表'; if(b[1])b[1].textContent=en?'Table':'明細表'; }
+    function __hf_bindTabs(){ var tabs=document.querySelectorAll('#hfTabs .tab-btn'); tabs.forEach(function(btn){ btn.addEventListener('click',function(){ tabs.forEach(function(b){b.classList.remove('active');}); btn.classList.add('active'); var v=btn.getAttribute('data-v'); var c=document.getElementById('hfChart'); var card=document.getElementById('hfTableCard'); if(c)c.style.display=v==='chart'?'':'none'; if(card)card.style.display=v==='table'?'block':'none'; }); }); }
+    function __hf_all(){try{__hf_render();}catch(e){}__hf_fillTabs();}
+    __hf_bindTabs(); __hf_all();
+    document.addEventListener('DOMContentLoaded',function(){__hf_all();});
+    document.addEventListener('toolbox:langchange',function(){__hf_all();});
+  })();
+
+
+  /* ============================================================
+   * 3. 職業庫（126 條：[名稱, 三字母代碼, 學歷, 說明]）
+   * ========================================================== */
+  var CAREERS = [
+    ['機械工程師', 'RIC', '本科', '設計、分析與改進機械系統與設備'],
+    ['電工', 'RE', '中專/職高', '安裝、維修電氣線路與設備'],
+    ['汽車維修技師', 'R', '中專/職高', '診斷與修理汽車發動機及底盤'],
+    ['木工', 'RC', '中專/職高', '製作與安裝木製結構與家具'],
+    ['建築工人', 'RE', '高中及以上', '參與土建、砌築與現場施工'],
+    ['農藝師', 'R', '大專及以上', '作物栽培、土壤與田間管理'],
+    ['飛機維修員', 'RIC', '大專及以上', '航空器結構與系統的檢修'],
+    ['焊工', 'R', '中專/職高', '金屬構件的焊接與連接'],
+    ['廚師', 'RE', '高中及以上', '菜品製作與廚房運作'],
+    ['園藝師', 'R', '中專/職高', '園林植物養護與造景'],
+    ['地質勘探員', 'RIE', '大專及以上', '野外地質調查與採樣'],
+    ['運動員', 'REC', '高中及以上', '專項體育訓練與競賽'],
+    ['獸醫技術員', 'RIE', '大專及以上', '動物診療與護理輔助'],
+    ['消防員', 'RE', '高中及以上', '滅火救援與應急搶險'],
+    ['珠寶工匠', 'RAC', '中專/職高', '寶石鑲嵌與首飾製作'],
+    ['牙科技師', 'RIC', '大專及以上', '義齒與修復體加工'],
+    ['商業攝影師', 'RA', '大專及以上', '產品與人像商業拍攝'],
+    ['飛行員', 'RIC', '本科', '航空器駕駛與航行操作'],
+
+    ['物理學家', 'ISE', '碩士', '物質運動規律的基礎研究'],
+    ['化學家', 'ISE', '碩士', '物質組成與反應研究'],
+    ['生物學家', 'IR', '碩士', '生命體結構與功能研究'],
+    ['數學家', 'IAS', '碩士', '抽象結構與數學模型研究'],
+    ['天文學家', 'IR', '碩士', '天體與宇宙現象觀測'],
+    ['程式設計師', 'IER', '本科', '軟體設計與編碼實現'],
+    ['資料科學家', 'IEC', '碩士', '從資料中提取規律與模型'],
+    ['醫學研究員', 'IRC', '碩士', '疾病機制與藥物基礎研究'],
+    ['心理學家', 'IAS', '碩士', '行為與認知規律研究'],
+    ['地質學家', 'IR', '碩士', '地球物質與演化研究'],
+    ['氣象學家', 'IR', '碩士', '大氣與天氣系統研究'],
+    ['統計師', 'IEC', '本科', '資料收集與統計分析'],
+    ['藥劑師', 'ICS', '本科', '藥品調配與用藥指導'],
+    ['法醫科學家', 'IRC', '碩士', '物證檢驗與司法鑑定'],
+    ['環境科學家', 'IR', '碩士', '汙染與生態影響評估'],
+    ['人工智慧研究員', 'IER', '碩士', '機器學習與智能算法研究'],
+    ['實驗室技術員', 'IRC', '大專及以上', '實驗準備與儀器操作'],
+
+    ['畫家', 'AR', '大專及以上', '繪畫藝術創作'],
+    ['作家', 'AS', '高中及以上', '文學與內容創作'],
+    ['音樂家', 'AE', '大專及以上', '演奏、作曲與音樂表演'],
+    ['平面設計師', 'AE', '大專及以上', '視覺傳達與版面設計'],
+    ['室內設計師', 'AR', '大專及以上', '空間布局與軟裝設計'],
+    ['導演', 'AR', '本科', '影視作品的創作統籌'],
+    ['演員', 'AE', '大專及以上', '角色表演與舞臺呈現'],
+    ['藝術攝影師', 'AR', '大專及以上', '藝術觀念影像創作'],
+    ['建築師', 'AIR', '本科', '建築方案與空間設計'],
+    ['服裝設計師', 'AR', '大專及以上', '服飾款式與版型設計'],
+    ['編劇', 'AS', '本科', '劇本結構與臺詞創作'],
+    ['動畫師', 'AR', '大專及以上', '角色與場景動畫製作'],
+    ['音樂製作人', 'AE', '大專及以上', '錄音、混音與作品企劃'],
+    ['藝術治療師', 'SA', '碩士', '藉助藝術創作進行心理療愈'],
+    ['插畫師', 'AR', '大專及以上', '書籍與媒體的插畫繪製'],
+
+    ['中小學教師', 'SAE', '本科', '學科教學與學生管理'],
+    ['大學教師', 'SIR', '碩士', '高等教學與學術研究'],
+    ['心理諮商師', 'SA', '碩士', '心理評估與心理諮商'],
+    ['社會工作者', 'SE', '本科', '弱勢群體幫扶與社區服務'],
+    ['護士', 'SI', '大專及以上', '臨床護理與健康教育'],
+    ['全科醫生', 'SIR', '本科', '常見病診治與健康管理'],
+    ['物理治療師', 'SI', '本科', '功能康復與運動治療'],
+    ['人力資源專員', 'SCE', '本科', '招聘、培訓與員工關係'],
+    ['培訓師', 'SE', '本科', '課程設計與授課'],
+    ['職業顧問', 'SEC', '本科', '生涯規劃與就業指導'],
+    ['特殊教育老師', 'SAE', '本科', '特殊需要兒童教育'],
+    ['社區工作者', 'SE', '大專及以上', '社區事務與居民服務'],
+    [' clergy', 'S', '大專及以上', '宗教關懷與社群帶領'],
+    ['導遊', 'SE', '高中及以上', '行程講解與旅客服務'],
+
+    ['企業管理者', 'EC', '本科', '組織運營與戰略決策'],
+    ['銷售經理', 'ECS', '本科', '團隊銷售與目標達成'],
+    ['創業者', 'E', '高中及以上', '創辦並經營商業項目'],
+    ['市場總監', 'ECA', '本科', '品牌推廣與市場策略'],
+    ['律師', 'ES', '本科', '法律事務與訴訟代理'],
+    ['房地產經紀人', 'ECS', '高中及以上', '房產交易撮合'],
+    ['公關經理', 'ECA', '本科', '媒體關係與形象管理'],
+    ['項目經理', 'ECR', '本科', '項目計劃與資源統籌'],
+    ['投資銀行家', 'EC', '碩士', '融資、併購與資本運作'],
+    ['門店店長', 'ECS', '高中及以上', '門店運營與團隊管理'],
+    ['政治人物', 'E', '本科', '公共事務與政策制定'],
+    ['會展策劃', 'ECA', '本科', '活動統籌與執行'],
+    ['保險代理人', 'ECS', '高中及以上', '保險方案銷售'],
+    ['管理顧問', 'ECS', '碩士', '企業診斷與改善建議'],
+
+    ['會計', 'CES', '本科', '帳務核算與報表編制'],
+    ['審計員', 'CES', '本科', '財務合規與風險審查'],
+    ['銀行櫃員', 'CES', '大專及以上', '櫃面業務辦理'],
+    ['行政助理', 'CES', '大專及以上', '事務協調與文秘'],
+    ['圖書管理員', 'C', '大專及以上', '文獻整理與讀者服務'],
+    ['檔案管理員', 'C', '大專及以上', '檔案歸檔與保管'],
+    ['資料錄入員', 'C', '高中及以上', '資訊錄入與校核'],
+    ['財務分析師', 'CES', '本科', '財務建模與經營分析'],
+    ['精算師', 'CIE', '碩士', '風險量化與保險定價'],
+    ['報關員', 'CES', '大專及以上', '進出口通關手續'],
+    ['文秘', 'C', '大專及以上', '文書處理與日程管理'],
+    ['物流調度', 'CES', '大專及以上', '運輸與倉儲調度'],
+    ['品質檢驗員', 'CRC', '中專/職高', '產品質檢與標準核對'],
+    ['法庭書記', 'C', '大專及以上', '庭審記錄與文書'],
+    ['稅務員', 'CES', '本科', '稅款核算與申報'],
+    ['統計分析員', 'CIE', '本科', '業務資料統計'],
+
+    ['產品經理', 'EIC', '本科', '需求定義與產品落地'],
+    ['技術產品經理', 'IEC', '本科', '技術驅動型產品規劃'],
+    ['記者', 'AES', '本科', '新聞採寫與調查'],
+    ['編輯', 'ASC', '本科', '內容審校與策劃'],
+    ['翻譯', 'AS', '本科', '語言轉換與本機化'],
+    ['營養師', 'ISR', '本科', '膳食評估與營養指導'],
+    ['獸醫', 'IRS', '本科', '動物疾病診治'],
+    ['景觀設計師', 'AIR', '本科', '戶外空間與綠地設計'],
+    ['城市規劃師', 'IER', '碩士', '城市空間與發展規劃'],
+    ['使用者體驗設計師', 'AIR', '本科', '產品交互與體驗優化'],
+    ['工業設計師', 'AIR', '本科', '產品形態與功能設計'],
+    ['網路工程師', 'IRC', '本科', '網路架構與運維'],
+    ['系統分析師', 'IRC', '本科', '業務系統分析與設計'],
+    ['生物統計師', 'IEC', '碩士', '生物醫學資料處理'],
+    ['醫療影像技師', 'IRC', '大專及以上', '影像設備操作與採集'],
+    ['品牌公關', 'AES', '本科', '品牌傳播與內容運營'],
+    ['會展設計師', 'AES', '本科', '展覽空間視覺設計'],
+    ['司法社工', 'SEC', '本科', '涉法人群的社會服務'],
+    ['警察', 'RES', '大專及以上', '治安維護與執法'],
+    ['軍人', 'RE', '高中及以上', '國防與軍事任務'],
+    ['空乘', 'SER', '高中及以上', '客艙服務與安全'],
+    ['幼教老師', 'SAE', '大專及以上', '幼兒保育與啟蒙'],
+    ['國際導遊', 'SEA', '大專及以上', '跨境行程與語言服務'],
+    ['電商運營', 'ESC', '大專及以上', '網店經營與流量管理'],
+    ['資料分析員', 'IEC', '本科', '業務資料洞察'],
+    ['網路安全工程師', 'IRC', '本科', '系統安全防護'],
+    ['軟體測試員', 'IRC', '本科', '軟體品質保障'],
+    ['博物館研究員', 'IRS', '碩士', '文物研究與策展'],
+    ['農業科技員', 'RI', '大專及以上', '農業技術推廣'],
+    ['環境工程師', 'IER', '本科', '汙染控制與治理工程'],
+    ['法務分析師', 'CES', '本科', '合規與法律資料分析']
+  ];
+
+  /* ============================================================
+   * 4. 大學專業方向（12 類，映射到主導類型）
+   * ========================================================== */
+  var MAJORS = [
+    { t: 'I', name: '理學 · 基礎研究', items: ['數學', '物理學', '化學', '生物科學', '天文學', '地理科學', '統計學'] },
+    { t: 'R', name: '工學 · 技術應用', items: ['機械工程', '土木工程', '電子資訊', '材料科學', '自動化', '航空航天', '農業工程'] },
+    { t: 'A', name: '藝術 · 設計創作', items: ['美術學', '音樂表演', '視覺傳達', '服裝設計', '影視編導', '動畫', '建築學'] },
+    { t: 'I', name: '醫學 · 健康科學', items: ['臨床醫學', '基礎醫學', '藥學', '預防醫學', '生物醫學', '口腔醫學'] },
+    { t: 'S', name: '教育 · 社會服務', items: ['教育學', '心理學', '學前教育', '特殊教育', '社會工作', '思想政治教育'] },
+    { t: 'E', name: '經管 · 商業領導', items: ['工商管理', '市場營銷', '金融學', '會計學', '國際商務', '財務管理'] },
+    { t: 'E', name: '法學 · 公共事務', items: ['法學', '政治學與行政學', '公共事業管理', '社會學', '智慧財產權'] },
+    { t: 'A', name: '傳媒 · 語言文化', items: ['新聞學', '傳播學', '漢語言文學', '外國語言文學', '廣告學'] },
+    { t: 'R', name: '農林 · 自然環境', items: ['農學', '林學', '園藝', '植物保護', '環境科學', '動物科學'] },
+    { t: 'S', name: '服務 ·  hospitality', items: ['旅遊管理', '酒店管理', '會展經濟', '護理學', '康復治療'] },
+    { t: 'C', name: '管理 · 事務行政', items: ['資訊管理與資訊系統', '檔案學', '圖書館學', '行政管理', '物流管理'] },
+    { t: 'I', name: '資訊 · 資料智能', items: ['計算機科學', '軟體工程', '資料科學與大資料', '人工智慧', '網路安全'] }
+  ];
+
+  /* 六邊形相鄰關係：用於一致性判定（索引差 1=相鄰，2=隔一，3=相對） */
+  function hexDistance(a, b) {
+    var ia = HEX_ORDER.indexOf(a), ib = HEX_ORDER.indexOf(b);
+    var d = Math.abs(ia - ib);
+    return Math.min(d, 6 - d); // 對稱最短距離 0..3
+  }
+
+  /* 餘弦相似度 */
+  function cosSim(a, b) {
+    var dot = 0, na = 0, nb = 0;
+    for (var i = 0; i < a.length; i++) {
+      dot += a[i] * b[i];
+      na += a[i] * a[i];
+      nb += b[i] * b[i];
+    }
+    if (na === 0 || nb === 0) { return 0; }
+    return dot / (Math.sqrt(na) * Math.sqrt(nb));
+  }
+
+  /* 將三字母代碼轉成帶位置權重的六維向量 */
+  function codeToVec(code) {
+    var v = [0, 0, 0, 0, 0, 0];
+    var weights = [1.0, 0.7, 0.5];
+    for (var i = 0; i < code.length && i < 3; i++) {
+      var idx = HEX_ORDER.indexOf(code[i]);
+      if (idx >= 0) { v[idx] += weights[i]; }
+    }
+    return v;
+  }
+
+  /* ============================================================
+   * 5. 狀態與 DOM 助手
+   * ========================================================== */
+  var state = new Array(QUESTIONS.length).fill(null); // 'like' / 'unsure' / 'dislike'
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function toast(msg) {
+    var el = $('hlToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'hlToast';
+      el.style.cssText = 'position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:rgba(31,41,55,.94);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:9999;opacity:0;transition:.22s;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.2)';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.opacity = '1';
+    el.style.transform = 'translateX(-50%) translateY(0)';
+    clearTimeout(el._t);
+    el._t = setTimeout(function () {
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(-50%) translateY(20px)';
+    }, 1600);
+  }
+
+  /* ============================================================
+   * 6. 渲染題庫
+   * ========================================================== */
+  function renderQuiz() {
+    var html = '';
+    QUESTIONS.forEach(function (q, i) {
+      var t = TYPE_MAP[q.t];
+      html += '<div class="hl-q' + (state[i] ? '' : '') + '" id="hlQ' + i + '">' +
+        '<div class="hl-qt"><b>' + (i + 1) + '.</b>' + esc(q.q) + '<em style="background:' + t.color + '">' + t.k + ' ' + t.name + '</em></div>' +
+        '<div class="hl-opts">' +
+        opt(i, 'like', '喜歡', '👍') +
+        opt(i, 'unsure', '不確定', '🤔') +
+        opt(i, 'dislike', '不喜歡', '👎') +
+        '</div></div>';
+    });
+    const __h0=html;if((typeof __h0==='number'&&!isFinite(__h0))||/Infinity/.test(String(__h0))||/(^|[^A-Za-z])NaN([^A-Za-z]|$)/.test(__h0)){$('hlQuiz').innerHTML='<p style="color:var(--danger)">⚠ 計算結果含無效值，請檢查輸入是否為有效正數。</p>';return;}$('hlQuiz').innerHTML=__h0;
+  }
+  function opt(i, val, label, ico) {
+    var checked = state[i] === val ? ' checked' : '';
+    return '<div class="hl-opt"><input type="radio" name="hlq' + i + '" id="hl' + i + '_' + val + '" value="' + val + '"' + checked + ' data-i="' + i + '" data-v="' + val + '">' +
+      '<label for="hl' + i + '_' + val + '"><i>' + ico + '</i>' + label + '</label></div>';
+  }
+
+  function bindQuiz() {
+    $('hlQuiz').addEventListener('change', function (e) {
+      var inp = e.target;
+      if (inp && inp.getAttribute('data-i') !== null) {
+        var i = parseInt(inp.getAttribute('data-i'), 10);
+        state[i] = inp.getAttribute('data-v');
+        updateProgress();
+      }
+    });
+  }
+
+  function updateProgress() {
+    var done = 0;
+    for (var i = 0; i < state.length; i++) { if (state[i]) { done++; } }
+    $('hlDone').textContent = done;
+    $('hlFill').style.width = (done / state.length * 100) + '%';
+    $('hlCalc').disabled = done < state.length;
+    // 高亮未答
+    for (var j = 0; j < state.length; j++) {
+      var box = $('hlQ' + j);
+      if (box) { box.classList.toggle('miss', !state[j]); }
+    }
+  }
+
+  /* ============================================================
+   * 7. 計分
+   * ========================================================== */
+  function computeScores() {
+    var s = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+    QUESTIONS.forEach(function (q, i) {
+      if (state[i] === 'like') { s[q.t] += 2; }
+      else if (state[i] === 'unsure') { s[q.t] += 1; }
+    });
+    return s;
+  }
+
+  function computeCode(scores) {
+    var arr = TYPES.map(function (t) { return { k: t.k, s: scores[t.k] }; });
+    arr.sort(function (a, b) { return b.s - a.s; });
+    return arr; // 降序
+  }
+
+  /* ============================================================
+   * 8. 六邊形剖面圖（canvas 自繪）
+   * ========================================================== */
+  function drawHex(scores, ranked) {
+    var cv = $('hlHex');
+    var ctx = cv.getContext('2d');
+    var W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    var cx = W / 2, cy = H / 2 + 6;
+    var Rmax = Math.min(W, H) / 2 - 70;
+    var total = TYPES.reduce(function (a, t) { return a + scores[t.k]; }, 0) || 1;
+
+    // 背景同心六邊形網格
+    for (var ring = 1; ring <= 4; ring++) {
+      var rr = Rmax * ring / 4;
+      ctx.beginPath();
+      for (var k = 0; k < 6; k++) {
+        var ang = (-90 + k * 60) * Math.PI / 180;
+        var x = cx + Math.cos(ang) * rr;
+        var y = cy + Math.sin(ang) * rr;
+        if (k === 0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); }
+      }
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(148,163,184,0.30)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // 頂點與軸標籤
+    var vertices = [];
+    TYPES.forEach(function (t, idx) {
+      var ang = (-90 + idx * 60) * Math.PI / 180;
+      var r = Rmax * (scores[t.k] / 20);
+      var x = cx + Math.cos(ang) * r;
+      var y = cy + Math.sin(ang) * r;
+      vertices.push({ x: x, y: y, t: t, r: r });
+      // 軸端點
+      var ax = cx + Math.cos(ang) * Rmax;
+      var ay = cy + Math.sin(ang) * Rmax;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(ax, ay);
+      ctx.strokeStyle = 'rgba(148,163,184,0.25)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      // 標籤
+      var lx = cx + Math.cos(ang) * (Rmax + 30);
+      var ly = cy + Math.sin(ang) * (Rmax + 30);
+      ctx.fillStyle = t.color;
+      ctx.font = 'bold 15px ui-monospace,Menlo,monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(t.k, lx, ly - 8);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '11px sans-serif';
+      ctx.fillText(t.name + ' ' + scores[t.k], lx, ly + 7);
+    });
+
+    // 剖面多邊形
+    ctx.beginPath();
+    vertices.forEach(function (v, i) {
+      if (i === 0) { ctx.moveTo(v.x, v.y); } else { ctx.lineTo(v.x, v.y); }
+    });
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(0,131,143,0.22)';
+    ctx.fill();
+    ctx.strokeStyle = '#00838f';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // 頂點圓點
+    vertices.forEach(function (v) {
+      ctx.beginPath();
+      ctx.arc(v.x, v.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = v.t.color;
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    });
+
+    // 中心
+    ctx.beginPath();
+    ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fill();
+  }
+
+  /* ============================================================
+   * 9. 結果渲染
+   * ========================================================== */
+  function renderBars(scores, ranked) {
+    var html = '';
+    ranked.forEach(function (o) {
+      var t = TYPE_MAP[o.k];
+      var pct = (o.s / 20 * 100);
+      html += '<div class="hl-barrow"><span class="ln" style="color:' + t.color + '">' + t.k + ' ' + t.name + '</span>' +
+        '<span class="en">' + t.en + '</span>' +
+        '<span class="bk"><i style="width:' + pct + '%;background:' + t.color + '"></i></span>' +
+        '<span class="bv">' + o.s + '</span></div>';
+    });
+    const __h1=html;if((typeof __h1==='number'&&!isFinite(__h1))||/Infinity/.test(String(__h1))||/(^|[^A-Za-z])NaN([^A-Za-z]|$)/.test(__h1)){$('hlBars').innerHTML='<p style="color:var(--danger)">⚠ 計算結果含無效值，請檢查輸入是否為有效正數。</p>';return;}$('hlBars').innerHTML=__h1;
+  }
+
+  function renderIndicators(scores, ranked) {
+    var first = ranked[0].k, second = ranked[1].k;
+    var dist = hexDistance(first, second);
+    var consLabel, consCls, consDesc;
+    if (dist === 1) {
+      consLabel = '高一致性'; consCls = 'hl-tag-hi';
+      consDesc = '你的前兩位興趣類型在六邊形上相鄰，興趣結構內聚、目標聚焦，職業探索路徑較順暢。';
+    } else if (dist === 2) {
+      consLabel = '中一致性'; consCls = 'hl-tag-mid';
+      consDesc = '你的前兩位興趣類型間隔一個類型，興趣有一定跨度，可在相關領域之間靈活組合。';
+    } else {
+      consLabel = '低一致性'; consCls = 'hl-tag-lo';
+      consDesc = '你的前兩位興趣類型在六邊形上相對，興趣跨度大、風格差異明顯，適合跨界或需要多元能力的崗位，但職業聚焦需更多權衡。';
+    }
+
+    var maxS = ranked[0].s, minS = ranked[ranked.length - 1].s;
+    var diff = maxS - minS;
+    var difLabel, difCls, difDesc;
+    if (diff >= 14) {
+      difLabel = '高區分度'; difCls = 'hl-tag-hi';
+      difDesc = '你的興趣有明顯的主導型（最高 ' + maxS + ' 分、最低 ' + minS + ' 分，落差 ' + diff + ' 分），方向感強、選擇不易搖擺。';
+    } else if (diff >= 7) {
+      difLabel = '中區分度'; difCls = 'hl-tag-mid';
+      difDesc = '你的興趣分布較均衡（落差 ' + diff + ' 分），可適應多類崗位，但需主動聚焦以免分散。';
+    } else {
+      difLabel = '低區分度'; difCls = 'hl-tag-lo';
+      difDesc = '你的六型得分接近（落差僅 ' + diff + ' 分），興趣廣泛但不突出，建議結合能力與價值觀進一步定位。';
+    }
+
+    const __h2='<div class="hl-indbox"><div class="tag ' + consCls + '">' + consLabel + '</div>' +
+      '<div class="t">一致性（' + first + ' × ' + second + '）</div>' +
+      '<p>' + consDesc + '</p></div>' +
+      '<div class="hl-indbox"><div class="tag ' + difCls + '">' + difLabel + '</div>' +
+      '<div class="t">區分度（最高−最低）</div>' +
+      '<p>' + difDesc + '</p></div>';if((typeof __h2==='number'&&!isFinite(__h2))||/Infinity/.test(String(__h2))||/(^|[^A-Za-z])NaN([^A-Za-z]|$)/.test(__h2)){$('hlInd').innerHTML='<p style="color:var(--danger)">⚠ 計算結果含無效值，請檢查輸入是否為有效正數。</p>';return;}$('hlInd').innerHTML=__h2;
+  }
+
+  function renderCareers(scores) {
+    var userVec = TYPES.map(function (t) { return scores[t.k] / 20; });
+    var list = CAREERS.map(function (c) {
+      var vec = codeToVec(c[1]);
+      return { name: c[0], code: c[1], edu: c[2], desc: c[3], sim: cosSim(userVec, vec) };
+    });
+    list.sort(function (a, b) { return b.sim - a.sim; });
+    var top = list.slice(0, 10);
+    var html = '<thead><tr><th>排名</th><th>職業</th><th>代碼</th><th>適配學歷</th><th>相似度</th><th>說明</th></tr></thead><tbody>';
+    top.forEach(function (c, i) {
+      var pct = (c.sim * 100).toFixed(1);
+      var cls = c.sim >= 0.85 ? 'good' : (c.sim >= 0.65 ? '' : '');
+      html += '<tr><td class="k">' + (i + 1) + '</td><td class="k">' + esc(c.name) + '</td>' +
+        '<td class="code">' + esc(c.code) + '</td><td>' + esc(c.edu) + '</td>' +
+        '<td class="sim ' + cls + '">' + pct + '%</td><td>' + esc(c.desc) + '</td></tr>';
+    });
+    html += '</tbody>';
+    const __h3=html;if((typeof __h3==='number'&&!isFinite(__h3))||/Infinity/.test(String(__h3))||/(^|[^A-Za-z])NaN([^A-Za-z]|$)/.test(__h3)){$('hlCareers').innerHTML='<p style="color:var(--danger)">⚠ 計算結果含無效值，請檢查輸入是否為有效正數。</p>';return;}$('hlCareers').innerHTML=__h3;
+  }
+
+  function renderMajors(ranked) {
+    var top3 = ranked.slice(0, 3).map(function (o) { return o.k; });
+    var html = '';
+    MAJORS.forEach(function (m) {
+      var matched = top3.indexOf(m.t) >= 0;
+      html += '<div class="hl-mcard" style="' + (matched ? 'border-color:var(--tool-accent,#00838f);background:rgba(0,131,143,.06)' : '') + '">' +
+        '<div class="mt"><span class="mk">' + m.t + (matched ? ' ★' : '') + '</span>' + esc(m.name) + '</div>' +
+        '<ul>' + m.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    });
+    const __h4=html;if((typeof __h4==='number'&&!isFinite(__h4))||/Infinity/.test(String(__h4))||/(^|[^A-Za-z])NaN([^A-Za-z]|$)/.test(__h4)){$('hlMajor').innerHTML='<p style="color:var(--danger)">⚠ 計算結果含無效值，請檢查輸入是否為有效正數。</p>';return;}$('hlMajor').innerHTML=__h4;
+  }
+
+  /* ============================================================
+   * 10. 文字報告與匯出
+   * ========================================================== */
+  function buildReport(scores, ranked, codeStr) {
+    var lines = [];
+    lines.push('【霍蘭德職業興趣測試 (RIASEC) 結果報告】');
+    lines.push('生成時間：' + new Date().toLocaleString('zh-CN'));
+    lines.push('');
+    lines.push('Holland Code（三字母）：' + codeStr);
+    lines.push('六型原始得分（滿分20）：');
+    ranked.forEach(function (o) {
+      lines.push('  ' + o.k + ' ' + TYPE_MAP[o.k].name + '：' + o.s + ' 分');
+    });
+    lines.push('');
+    lines.push('適配職業 Top10：');
+    var userVec = TYPES.map(function (t) { return scores[t.k] / 20; });
+    var list = CAREERS.map(function (c) {
+      return { name: c[0], code: c[1], sim: cosSim(userVec, codeToVec(c[1])) };
+    }).sort(function (a, b) { return b.sim - a.sim; }).slice(0, 10);
+    list.forEach(function (c, i) {
+      lines.push('  ' + (i + 1) + '. ' + c.name + ' [' + c.code + '] 相似度 ' + (c.sim * 100).toFixed(1) + '%');
+    });
+    lines.push('');
+    lines.push('免責聲明：本測驗結果為自測參考，不替代專業心理/醫學診斷。');
+    return lines.join('\n');
+  }
+
+  function downloadBlob(data, filename, mime) {
+    var blob = (data instanceof Blob) ? data : new Blob([data], { type: mime || 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
+  }
+
+  function showResult() {
+    var scores = computeScores();
+    var ranked = computeCode(scores);
+    var codeStr = ranked[0].k + ranked[1].k + ranked[2].k;
+    $('hlCodeBig').textContent = codeStr;
+    const __h5='主導型 <b>' + TYPE_MAP[ranked[0].k].name + '</b>（' + ranked[0].k + '）、次導 <b>' +
+      TYPE_MAP[ranked[1].k].name + '</b>（' + ranked[1].k + '）、第三 <b>' + TYPE_MAP[ranked[2].k].name +
+      '</b>（' + ranked[2].k + '）。完整排序：' + ranked.map(function (o) { return o.k + ':' + o.s; }).join('  ');if((typeof __h5==='number'&&!isFinite(__h5))||/Infinity/.test(String(__h5))||/(^|[^A-Za-z])NaN([^A-Za-z]|$)/.test(__h5)){$('hlCodeMeta').innerHTML='<p style="color:var(--danger)">⚠ 計算結果含無效值，請檢查輸入是否為有效正數。</p>';return;}$('hlCodeMeta').innerHTML=__h5;
+    drawHex(scores, ranked);
+    renderBars(scores, ranked);
+    renderIndicators(scores, ranked);
+    renderCareers(scores);
+    renderMajors(ranked);
+    $('hlResult').classList.add('on');
+    $('hlResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ============================================================
+   * 11. 事件綁定
+   * ========================================================== */
+  $('hlCalc').addEventListener('click', function () {
+    var done = 0; for (var i = 0; i < state.length; i++) { if (state[i]) { done++; } }
+    if (done < state.length) { toast('還有 ' + (state.length - done) + ' 題未作答'); return; }
+    showResult();
+  });
+  $('hlReset').addEventListener('click', function () {
+    state = new Array(QUESTIONS.length).fill(null);
+    var inputs = document.querySelectorAll('#hlQuiz input[type=radio]');
+    Array.prototype.forEach.call(inputs, function (inp) { inp.checked = false; });
+    $('hlResult').classList.remove('on');
+    updateProgress();
+    toast('已清空，可重新作答');
+  });
+  $('hlCopyCode').addEventListener('click', function () {
+    var sc = computeCode(computeScores());
+    var code = sc[0].k + sc[1].k + sc[2].k;
+    copyText(code + '（' + TYPE_MAP[sc[0].k].name + TYPE_MAP[sc[1].k].name + TYPE_MAP[sc[2].k].name + '）');
+  });
+  $('hlCopyText').addEventListener('click', function () {
+    var s = computeScores(), r = computeCode(s);
+    var code = r[0].k + r[1].k + r[2].k;
+    var txt = buildReport(s, r, code);
+    $('hlShare').style.display = 'block';
+    $('hlShare').textContent = txt;
+    copyText(txt);
+  });
+  $('hlExport').addEventListener('click', function () {
+    var s = computeScores(), r = computeCode(s);
+    var code = r[0].k + r[1].k + r[2].k;
+    var userVec = TYPES.map(function (t) { return s[t.k] / 20; });
+    var careers = CAREERS.map(function (c) {
+      return { name: c[0], code: c[1], education: c[2], similarity: +cosSim(userVec, codeToVec(c[1])).toFixed(4) };
+    }).sort(function (a, b) { return b.similarity - a.similarity; }).slice(0, 10);
+    var rep = {
+      tool: 'Holland Code Career Test (RIASEC)',
+      generatedAt: new Date().toISOString(),
+      hollandCode: code,
+      scores: { R: s.R, I: s.I, A: s.A, S: s.S, E: s.E, C: s.C },
+      ranked: r.map(function (o) { return { type: o.k, score: o.s }; }),
+      topCareers: careers,
+      disclaimer: '本測驗結果為自測參考，不替代專業心理/醫學診斷。'
+    };
+    downloadBlob(JSON.stringify(rep, null, 2), 'holland-code-report.json', 'application/json');
+  });
+
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast(((typeof TBKit!=='undefined'&&TBKit.util.isEn())?"Copied":"已複製")); }, function () { fallbackCopy(t); });
+    } else { fallbackCopy(t); }
+  }
+  function fallbackCopy(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(((typeof TBKit!=='undefined'&&TBKit.util.isEn())?"Copied":"已複製")); } catch (e) { toast('複製失敗'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ============================================================
+   * 12. 初始化
+   * ========================================================== */
+  renderQuiz();
+  bindQuiz();
+  updateProgress();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "RIASEC 六個字母分別代表什麼？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "R 現實型（動手操作、機械自然）、I 研究型（分析思考、探索）、A 藝術型（創造表達）、S 社會型（助人育人）、E 企業型（說服領導）、C 常規型（秩序規則、資料處理）。六個面向組合描述一個人的職業興趣畫像。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "分數高就一定要做對應職業嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不是絕對。興趣只是職業選擇的一個面向，還要結合能力、價值觀、現實機會。高分面向提示你更可能在那類環境中獲得滿足感，是參考而非命令。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "結果適合用來做招聘篩選嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不適合單獨用作篩選。興趣測驗適合用於自我探索與職業規劃，招聘決策應綜合能力、經驗和崗位要求，避免用興趣標籤限制人。"
+      }
+    }
+  ]
+}
+</script>
+<!-- TOOLBOX-DEEP-DIVE -->
+<style>
+.deep-dive{max-width:960px;margin:16px auto 0;padding:0;}
+.deep-dive > .card{margin-bottom:0;}
+@media(max-width:600px){.deep-dive{margin:14px auto 0;}}
+.deep-dive .dd-list{margin:8px 0 16px;padding-left:20px;}
+.deep-dive .dd-list li{margin:6px 0;line-height:1.75;}
+.deep-dive .dd-example{background:var(--card-bg,#fff);border:1px solid var(--border,#eee);border-radius:10px;padding:12px 14px;margin:8px 0 16px;}
+.deep-dive .dd-ex-title{font-weight:600;color:var(--tool-accent,#FF6B35);margin-bottom:6px;}
+.deep-dive .dd-ex-body{font-size:13px;line-height:1.85;color:var(--text,#333);word-break:break-word;}
+.deep-dive .dd-faq{margin:8px 0 4px;}
+.deep-dive .dd-faq dt{font-weight:600;margin-top:10px;color:var(--text,#333);}
+.deep-dive .dd-faq dd{margin:4px 0 0;font-size:13px;line-height:1.85;color:var(--text-muted,#666);}
+.deep-dive a.term-link{color:var(--tool-accent,#FF6B35);text-decoration:none;border-bottom:1px dashed currentColor;}
+.deep-dive a.term-link:hover{border-bottom-style:solid;}
+
+</style>
+<section class="deep-dive" data-deep-dive="1">
+<div class="card">
+<h2>📚 深度解析：霍蘭德職業興趣測試（RIASEC）</h2>
+<h3>💡 常見使用場景</h3>
+<ul class="dd-list">
+<li>選專業 / 志願：做完得到六個面向的分數排序，對照哪些職業環境最匹配你的興趣結構。</li>
+<li>職業轉型：工作幾年後重測，看興趣是否漂移，判斷該往哪個方向調整。</li>
+<li>就業指導：把高分面向對應的職業群作為投遞和了解的重點，減少盲目海投。</li>
+</ul>
+<div class="dd-example"><div class="dd-ex-title">怎麼讀 RIASEC 六型得分</div><div class="dd-ex-body">霍蘭德把職業興趣分成現實型 R、研究型 I、藝術型 A、社會型 S、企業型 E、常規型 C 六種。你的最高分類型代表最舒適的工作環境。相鄰類型（如 R-I、A-S）相容度高，相對類型（如 R-S、I-E）相容度低。看前兩位組成的高分組合（如 SEC、IRA），比單看最高分更能定位適合的職業領域。</div></div>
+<h3>❓ 常見問題（FAQ）</h3>
+<dl class="dd-faq">
+<dt>RIASEC 六個字母分別代表什麼？</dt><dd>R 現實型（動手操作、機械自然）、I 研究型（分析思考、探索）、A 藝術型（創造表達）、S 社會型（助人育人）、E 企業型（說服領導）、C 常規型（秩序規則、資料處理）。六個面向組合描述一個人的職業興趣畫像。</dd>
+<dt>分數高就一定要做對應職業嗎？</dt><dd>不是絕對。興趣只是職業選擇的一個面向，還要結合能力、價值觀、現實機會。高分面向提示你更可能在那類環境中獲得滿足感，是參考而非命令。</dd>
+<dt>結果適合用來做招聘篩選嗎？</dt><dd>不適合單獨用作篩選。興趣測驗適合用於自我探索與職業規劃，招聘決策應綜合能力、經驗和崗位要求，避免用興趣標籤限制人。</dd>
+</dl>
+</div>
+</section>
+
+<script>
+(function(){try{
+  var NS="tools/psychology/holland-career-test.html";
+  function k(id){return 'tb_uxp_'+NS+'#'+id;}
+  function save(el){try{
+    if(el.type==='checkbox'){localStorage.setItem(k(el.id),el.checked?'1':'0');}
+    else if(el.type==='radio'){if(el.checked)localStorage.setItem(k(el.id),el.value);}
+    else{localStorage.setItem(k(el.id),el.value);}
+  }catch(e){}}
+  function restore(){try{
+    document.querySelectorAll('input:not([type=password]):not([readonly]):not([disabled]),textarea:not([readonly]):not([disabled]),select').forEach(function(el){
+      if(!el.id)return;
+      var v=localStorage.getItem(k(el.id));if(v===null)return;
+      try{
+        if(el.type==='checkbox'){el.checked=(v==='1');}
+        else if(el.type==='radio'){el.checked=(el.value===v);}
+        else{el.value=v;}
+        el.dispatchEvent(new Event('input',{bubbles:true}));
+        el.dispatchEvent(new Event('change',{bubbles:true}));
+      }catch(e){}
+    });
+  }catch(e){}}
+  document.querySelectorAll('input:not([type=password]):not([readonly]):not([disabled]),textarea:not([readonly]):not([disabled]),select').forEach(function(el){
+    if(!el.id)return;
+    el.addEventListener('input',function(){save(el);});
+    el.addEventListener('change',function(){save(el);});
+  });
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore);
+  else restore();
+}catch(e){}})();
+</script>
+</body>
+</html>
